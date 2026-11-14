@@ -5,6 +5,9 @@ artifacts:
   agentic-access/amazon-connect-agentic-access.yml:
     method: generated
     evidence: declared in the artifact
+  ai-preferences/amazon-connect-ai-preferences.yml:
+    method: harvested
+    evidence: declared in the artifact
   arazzo/amazon-connect-create-queue-and-place-call-workflow.yml:
     method: derived
     evidence: Arazzo whose sourceDescriptions are our split specs (../openapi/)
@@ -42,7 +45,19 @@ artifacts:
     method: derived
     evidence: Arazzo whose sourceDescriptions are our split specs (../openapi/)
   authentication/amazon-connect-authentication.yml:
-    method: derived
+    method: searched
+    evidence: declared in the artifact
+  certification/observations-2026-11-11.jsonl:
+    method: unknown
+    evidence: no authorship recorded
+  certification/status.yml:
+    method: unknown
+    evidence: no authorship recorded
+  changelog/amazon-connect-changelog.yml:
+    method: searched
+    evidence: declared in the artifact
+  cli/amazon-connect-cli.yml:
+    method: searched
     evidence: declared in the artifact
   collections/amazon-connect-agent-statuses-api.opencollection.json:
     method: derived
@@ -122,6 +137,30 @@ artifacts:
   collections/amazon-connect.postman_collection.json:
     method: derived
     evidence: openapi/amazon-connect
+  compliance/amazon-connect-compliance.yml:
+    method: harvested
+    evidence: declared in the artifact
+  components/amazon-connect-components.yml:
+    method: searched
+    evidence: declared in the artifact
+  conformance/amazon-connect-conformance.yml:
+    method: derived
+    evidence: declared in the artifact
+  conventions/amazon-connect-conventions.yml:
+    method: derived
+    evidence: declared in the artifact
+  data-model/amazon-connect-data-model.yml:
+    method: derived
+    evidence: declared in the artifact
+  eligibility/amazon-connect-eligibility.yml:
+    method: harvested
+    evidence: declared in the artifact
+  errors/amazon-connect-error-codes.yml:
+    method: searched
+    evidence: declared in the artifact
+  errors/amazon-connect-problem-types.yml:
+    method: derived
+    evidence: declared in the artifact
   examples/agent-status-summary-example.json:
     method: unknown
     evidence: no authorship recorded
@@ -401,19 +440,94 @@ artifacts:
   heartbeat/2026-11-02.yml:
     method: unknown
     evidence: no authorship recorded
+  heartbeat/2026-11-06.yml:
+    method: unknown
+    evidence: no authorship recorded
+  heartbeat/2026-11-13.yml:
+    method: unknown
+    evidence: no authorship recorded
+  hosts/amazon-connect-hosts.yml:
+    method: derived
+    evidence: declared in the artifact
   integrations/_index.yml:
     method: generated
     evidence: carries an API Evangelist house phrase
   integrations/amazon-connect-integration-edges.yml:
-    method: unknown
-    evidence: no authorship recorded
+    method: searched
+    evidence: declared in the artifact
+  integrations/amazon-connect-servicenow-sync-record-to-profile.yml:
+    method: generated
+    evidence: declared in the artifact
+  integrations/amazon-connect-zendesk-sync-user-to-profile.yml:
+    method: generated
+    evidence: declared in the artifact
   json-ld/amazon-connect-context.jsonld:
     method: unknown
     evidence: no authorship recorded
   json-schema/agent-status-summary-schema.json:
     method: unknown
     evidence: no authorship recorded
+  json-schema/amazon-connect-add-profile-key-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
   json-schema/amazon-connect-agentstatussummary-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-associate-analytics-data-set-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-associate-flow-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-associate-flow-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-associate-fraudster-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-associate-instance-storage-config-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-associate-stream-for-segments-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-associate-stream-for-segments-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-batch-associate-analytics-data-set-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-batch-associate-analytics-data-set-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-batch-create-data-table-value-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-batch-disassociate-analytics-data-set-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-batch-get-attached-file-metadata-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-batch-update-case-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-claim-phone-number-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-complete-attached-file-upload-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-connect-campaigns-create-campaign-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-connect-campaigns-delete-connect-instance-config-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-connect-campaigns-describe-campaign-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-connect-campaigns-start-instance-onboarding-job-request-schema.json:
     method: unknown
     evidence: no authorship recorded
   json-schema/amazon-connect-contact-schema.json:
@@ -426,6 +540,231 @@ artifacts:
     method: unknown
     evidence: no authorship recorded
   json-schema/amazon-connect-contactsummary-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-agent-status-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-agent-status-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-application-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-calculated-attribute-definition-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-calculated-attribute-definition-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-campaign-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-campaign-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-case-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-case-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-case-rule-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-case-rule-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-contact-flow-alias-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-contact-flow-module-alias-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-contact-flow-module-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-contact-flow-module-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-contact-flow-module-version-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-contact-flow-version-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-data-integration-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-data-integration-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-data-table-attribute-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-data-table-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-data-table-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-domain-layout-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-domain-layout-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-email-address-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-evaluation-form-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-event-integration-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-event-integration-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-event-stream-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-event-stream-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-event-trigger-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-event-trigger-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-extraction-definition-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-field-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-field-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-integration-association-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-integration-association-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-integration-workflow-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-integration-workflow-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-notification-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-participant-connection-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-predefined-attribute-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-profile-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-prompt-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-prompt-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-quick-connect-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-recommender-filter-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-recommender-filter-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-recommender-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-recommender-schema-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-recommender-schema-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-related-item-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-related-item-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-rule-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-segment-definition-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-segment-definition-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-task-template-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-template-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-test-case-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-test-case-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-traffic-distribution-group-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-traffic-distribution-group-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-upload-job-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-use-case-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-use-case-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-user-hierarchy-group-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-user-hierarchy-group-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-view-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-view-version-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-vocabulary-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-watchlist-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-workspace-page-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-workspace-page-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-workspace-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-create-workspace-response-schema.json:
     method: unknown
     evidence: no authorship recorded
   json-schema/amazon-connect-createcontactflowrequest-schema.json:
@@ -464,6 +803,234 @@ artifacts:
   json-schema/amazon-connect-createuserresponse-schema.json:
     method: unknown
     evidence: no authorship recorded
+  json-schema/amazon-connect-delete-application-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-campaign-communication-limits-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-campaign-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-case-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-case-rule-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-case-rule-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-connect-instance-config-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-contact-evaluation-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-contact-flow-module-alias-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-contact-flow-module-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-contact-flow-module-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-domain-object-type-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-email-address-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-evaluation-form-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-extraction-definition-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-fraudster-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-instance-onboarding-job-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-integration-association-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-notification-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-predefined-attribute-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-profile-object-type-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-prompt-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-quick-connect-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-related-item-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-related-item-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-rule-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-segment-definition-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-segment-subscription-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-segment-subscription-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-speaker-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-test-case-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-traffic-distribution-group-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-use-case-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-user-hierarchy-group-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-view-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-view-version-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-watchlist-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-workflow-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-workspace-media-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-workspace-media-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-workspace-page-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-delete-workspace-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-agent-status-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-attached-files-configuration-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-attached-files-configuration-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-campaign-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-contact-evaluation-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-contact-flow-module-alias-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-contact-flow-module-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-contact-flow-module-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-data-table-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-domain-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-email-address-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-evaluation-form-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-extraction-definition-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-fraudster-registration-job-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-fraudster-registration-job-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-fraudster-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-instance-attribute-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-instance-storage-config-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-predefined-attribute-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-prompt-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-quick-connect-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-rule-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-speaker-enrollment-job-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-speaker-enrollment-job-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-speaker-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-speaker-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-test-case-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-test-case-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-traffic-distribution-group-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-user-hierarchy-group-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-user-hierarchy-group-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-view-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-watchlist-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-describe-workspace-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
   json-schema/amazon-connect-describecontactflowresponse-schema.json:
     method: unknown
     evidence: no authorship recorded
@@ -482,7 +1049,187 @@ artifacts:
   json-schema/amazon-connect-describeuserresponse-schema.json:
     method: unknown
     evidence: no authorship recorded
+  json-schema/amazon-connect-disassociate-analytics-data-set-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-disassociate-flow-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-disassociate-flow-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-disassociate-fraudster-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-disassociate-instance-storage-config-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-disassociate-stream-for-segments-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-disassociate-stream-for-segments-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
   json-schema/amazon-connect-error-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-evaluate-data-table-values-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-application-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-attached-file-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-attached-file-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-attachment-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-auto-merging-preview-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-auto-merging-preview-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-calculated-attribute-definition-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-calculated-attribute-for-profile-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-case-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-case-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-connect-instance-config-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-connect-instance-config-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-data-integration-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-domain-layout-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-domain-object-type-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-domain-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-event-integration-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-event-stream-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-event-stream-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-event-trigger-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-flow-association-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-flow-association-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-identity-resolution-job-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-identity-resolution-job-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-instance-communication-limits-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-instance-communication-limits-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-instance-onboarding-job-status-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-instance-onboarding-job-status-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-integration-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-layout-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-profile-object-type-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-profile-object-type-template-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-profile-recommendations-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-recommender-filter-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-recommender-filter-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-recommender-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-recommender-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-recommender-schema-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-recommender-schema-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-segment-definition-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-segment-definition-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-segment-subscription-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-segment-subscription-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-stream-for-segments-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-stream-for-segments-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-task-template-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-task-template-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-template-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-transcript-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-upload-job-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-upload-job-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-get-workflow-response-schema.json:
     method: unknown
     evidence: no authorship recorded
   json-schema/amazon-connect-getcurrentmetricdatarequest-schema.json:
@@ -506,10 +1253,298 @@ artifacts:
   json-schema/amazon-connect-hoursofoperationtimeslice-schema.json:
     method: unknown
     evidence: no authorship recorded
+  json-schema/amazon-connect-import-phone-number-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-import-workspace-media-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-import-workspace-media-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
   json-schema/amazon-connect-instance-schema.json:
     method: unknown
     evidence: no authorship recorded
   json-schema/amazon-connect-instancesummary-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-account-integrations-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-account-integrations-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-agent-status-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-agent-status-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-analytics-data-associations-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-applications-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-applications-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-attached-files-configurations-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-attached-files-configurations-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-contact-evaluations-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-contact-evaluations-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-contact-flow-module-versions-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-contact-flow-versions-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-data-integrations-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-data-integrations-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-data-table-attributes-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-data-table-primary-values-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-data-table-values-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-data-tables-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-data-tables-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-domain-object-types-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-domain-object-types-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-evaluation-form-versions-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-evaluation-forms-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-event-integrations-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-event-integrations-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-event-streams-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-event-streams-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-event-triggers-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-extraction-definitions-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-extraction-definitions-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-fraudster-registration-jobs-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-fraudster-registration-jobs-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-fraudsters-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-fraudsters-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-identity-resolution-jobs-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-identity-resolution-jobs-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-instance-attributes-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-instance-storage-configs-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-instance-storage-configs-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-integration-associations-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-integration-associations-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-integrations-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-notifications-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-object-type-attribute-values-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-phone-numbers-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-phone-numbers-v2-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-predefined-attributes-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-predefined-attributes-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-profile-history-records-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-profile-object-type-templates-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-profile-object-types-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-profile-object-types-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-profile-objects-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-queue-email-addresses-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-queue-email-addresses-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-queue-quick-connects-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-queue-quick-connects-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-quick-connects-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-recommender-filters-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-recommender-filters-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-recommender-schemas-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-recommender-schemas-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-recommenders-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-recommenders-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-rules-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-rules-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-segment-definitions-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-speaker-enrollment-jobs-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-speaker-enrollment-jobs-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-speakers-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-speakers-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-task-templates-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-traffic-distribution-groups-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-traffic-distribution-groups-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-upload-jobs-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-upload-jobs-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-use-cases-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-use-cases-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-user-notifications-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-view-versions-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-views-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-views-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-watchlists-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-watchlists-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-workflows-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-workflows-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-workspace-media-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-workspace-media-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-workspace-pages-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-workspace-pages-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-workspaces-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-list-workspaces-response-schema.json:
     method: unknown
     evidence: no authorship recorded
   json-schema/amazon-connect-listagentstatusesresponse-schema.json:
@@ -539,16 +1574,61 @@ artifacts:
   json-schema/amazon-connect-mediaconcurrency-schema.json:
     method: unknown
     evidence: no authorship recorded
+  json-schema/amazon-connect-profile-create-domain-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-profile-create-domain-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-profile-get-domain-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-put-domain-object-type-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-put-domain-object-type-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-put-instance-communication-limits-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-put-integration-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-put-integration-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-put-profile-object-type-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-put-profile-object-type-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-put-segment-subscription-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-put-segment-subscription-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
   json-schema/amazon-connect-queue-schema.json:
     method: unknown
     evidence: no authorship recorded
   json-schema/amazon-connect-queuesummary-schema.json:
     method: unknown
     evidence: no authorship recorded
+  json-schema/amazon-connect-release-phone-number-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
   json-schema/amazon-connect-routingprofile-schema.json:
     method: unknown
     evidence: no authorship recorded
   json-schema/amazon-connect-routingprofilesummary-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-search-available-phone-numbers-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-search-profiles-request-schema.json:
     method: unknown
     evidence: no authorship recorded
   json-schema/amazon-connect-searchcontactsrequest-schema.json:
@@ -558,6 +1638,54 @@ artifacts:
     method: unknown
     evidence: no authorship recorded
   json-schema/amazon-connect-securityprofilesummary-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-send-event-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-send-message-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-start-attached-file-upload-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-start-attached-file-upload-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-start-attachment-upload-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-start-campaign-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-start-contact-evaluation-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-start-fraudster-registration-job-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-start-fraudster-registration-job-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-start-instance-onboarding-job-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-start-instance-onboarding-job-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-start-recommender-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-start-recommender-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-start-speaker-enrollment-job-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-start-speaker-enrollment-job-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-start-upload-job-request-schema.json:
     method: unknown
     evidence: no authorship recorded
   json-schema/amazon-connect-startchatcontactrequest-schema.json:
@@ -570,6 +1698,231 @@ artifacts:
     method: unknown
     evidence: no authorship recorded
   json-schema/amazon-connect-starttaskcontactrequest-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-stop-campaign-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-stop-recommender-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-stop-recommender-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-stop-upload-job-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-stop-upload-job-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-agent-status-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-application-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-attached-files-configuration-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-attached-files-configuration-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-authentication-profile-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-calculated-attribute-definition-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-calculated-attribute-definition-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-campaign-communication-limits-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-campaign-name-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-case-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-case-rule-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-case-rule-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-contact-evaluation-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-contact-flow-alias-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-contact-flow-content-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-contact-flow-content-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-contact-flow-metadata-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-contact-flow-module-alias-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-contact-flow-module-content-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-contact-flow-module-content-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-contact-flow-module-metadata-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-contact-flow-name-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-data-integration-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-data-table-attribute-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-data-table-metadata-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-data-table-primary-values-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-domain-layout-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-domain-layout-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-domain-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-domain-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-email-address-metadata-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-evaluation-form-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-evaluation-form-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-event-integration-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-event-trigger-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-event-trigger-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-extraction-definition-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-field-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-hours-of-operation-override-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-instance-attribute-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-instance-storage-config-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-metric-content-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-metric-content-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-metric-metadata-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-notification-content-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-phone-number-metadata-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-phone-number-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-predefined-attribute-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-profile-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-prompt-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-prompt-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-queue-name-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-quick-connect-name-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-recommender-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-related-item-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-related-item-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-routing-profile-name-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-rule-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-task-template-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-task-template-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-template-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-test-case-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-user-config-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-user-hierarchy-group-name-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-user-notification-status-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-view-content-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-view-metadata-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-watchlist-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-workspace-metadata-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-update-workspace-page-request-schema.json:
     method: unknown
     evidence: no authorship recorded
   json-schema/amazon-connect-updateuseridentityinforequest-schema.json:
@@ -585,6 +1938,21 @@ artifacts:
     method: unknown
     evidence: no authorship recorded
   json-schema/amazon-connect-usersummary-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-voiceid-create-domain-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-voiceid-delete-domain-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-voiceid-list-domains-request-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-voiceid-list-domains-response-schema.json:
+    method: unknown
+    evidence: no authorship recorded
+  json-schema/amazon-connect-voiceid-update-domain-request-schema.json:
     method: unknown
     evidence: no authorship recorded
   json-schema/contact-flow-schema.json:
@@ -935,7 +2303,7 @@ artifacts:
   kin/checks-2026-10-23T222754.yml:
     method: generated
     evidence: Kin Score snapshot written by score.rb
-  kin/checks-2026-11-02T082323.yml:
+  kin/checks-2026-11-06T143934.yml:
     method: generated
     evidence: Kin Score snapshot written by score.rb
   kin/score-2026-09-23T000603.yml:
@@ -1004,6 +2372,24 @@ artifacts:
   kin/score-2026-11-02T082323.yml:
     method: generated
     evidence: Kin Score snapshot written by score.rb
+  kin/score-2026-11-06T143934.yml:
+    method: generated
+    evidence: Kin Score snapshot written by score.rb
+  lifecycle/amazon-connect-lifecycle.yml:
+    method: searched
+    evidence: declared in the artifact
+  llms/amazon-connect-llms-provenance.yml:
+    method: unknown
+    evidence: no authorship recorded
+  llms/amazon-connect-llms.txt:
+    method: unknown
+    evidence: no authorship recorded
+  mcp/amazon-connect-mcp.yml:
+    method: unknown
+    evidence: no authorship recorded
+  mcp/amazon-connect-tool-crosswalk.yml:
+    method: derived
+    evidence: declared in the artifact
   openapi/amazon-connect-agent-status-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
@@ -1011,6 +2397,9 @@ artifacts:
     method: unknown
     evidence: no authorship recorded
   openapi/amazon-connect-alias-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-applications-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
   openapi/amazon-connect-association-api-openapi.yml:
@@ -1026,6 +2415,24 @@ artifacts:
     method: unknown
     evidence: no authorship recorded
   openapi/amazon-connect-authentication-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-calculated-attributes-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-campaigns-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-case-rules-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-cases-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-communication-limits-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-config-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
   openapi/amazon-connect-contact-evaluations-api-openapi.yml:
@@ -1046,25 +2453,64 @@ artifacts:
   openapi/amazon-connect-data-tables-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
+  openapi/amazon-connect-dataintegrations-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-domain-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-domain-object-types-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-domains-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
   openapi/amazon-connect-email-addresses-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
   openapi/amazon-connect-evaluation-forms-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
+  openapi/amazon-connect-event-streams-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-event-triggers-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-eventintegrations-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
   openapi/amazon-connect-extraction-definitions-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-fields-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
   openapi/amazon-connect-flow-associations-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
+  openapi/amazon-connect-fraudster-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-fraudster-registration-job-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
   openapi/amazon-connect-hours-of-operations-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-identity-resolution-jobs-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
   openapi/amazon-connect-instances-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
   openapi/amazon-connect-integration-associations-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-integrations-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-layouts-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
   openapi/amazon-connect-media-api-openapi.yml:
@@ -1082,6 +2528,12 @@ artifacts:
   openapi/amazon-connect-notifications-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
+  openapi/amazon-connect-object-types-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-onboarding-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
   openapi/amazon-connect-operations-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
@@ -1091,10 +2543,16 @@ artifacts:
   openapi/amazon-connect-pages-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
+  openapi/amazon-connect-participant-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
   openapi/amazon-connect-phone-number-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
   openapi/amazon-connect-predefined-attributes-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-profiles-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
   openapi/amazon-connect-prompts-api-openapi.yml:
@@ -1106,6 +2564,18 @@ artifacts:
   openapi/amazon-connect-quick-connects-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
+  openapi/amazon-connect-recommender-filters-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-recommender-schemas-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-recommenders-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-related-items-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
   openapi/amazon-connect-routing-profiles-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
@@ -1115,7 +2585,28 @@ artifacts:
   openapi/amazon-connect-security-profiles-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
+  openapi/amazon-connect-segment-definitions-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-segment-streams-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-speaker-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-speaker-enrollment-job-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-start-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-stop-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
   openapi/amazon-connect-storage-config-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-subscriptions-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
   openapi/amazon-connect-tags-api-openapi.yml:
@@ -1124,10 +2615,16 @@ artifacts:
   openapi/amazon-connect-task-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
+  openapi/amazon-connect-templates-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
   openapi/amazon-connect-test-cases-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
   openapi/amazon-connect-traffic-distribution-group-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-upload-jobs-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
   openapi/amazon-connect-use-cases-api-openapi.yml:
@@ -1145,15 +2642,291 @@ artifacts:
   openapi/amazon-connect-version-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
-  openapi/amazon-connect-versions-api-openapi.yml:
+  openapi/amazon-connect-views-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
-  openapi/amazon-connect-views-api-openapi.yml:
+  openapi/amazon-connect-watchlist-api-openapi.yml:
+    method: unknown
+    evidence: no authorship recorded
+  openapi/amazon-connect-workflows-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
   openapi/amazon-connect-workspaces-api-openapi.yml:
     method: unknown
     evidence: no authorship recorded
+  overlays/amazon-connect-agent-status-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-agent-statuses-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-alias-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-applications-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-association-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-attached-files-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-attached-files-configurations-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-attributes-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-authentication-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-calculated-attributes-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-campaigns-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-case-rules-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-cases-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-communication-limits-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-config-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-contact-evaluations-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-contact-flow-modules-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-contact-flows-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-contacts-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-content-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-data-tables-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-dataintegrations-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-domain-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-domain-object-types-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-domains-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-email-addresses-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-evaluation-forms-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-event-streams-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-event-triggers-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-eventintegrations-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-extraction-definitions-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-fields-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-flow-associations-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-fraudster-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-fraudster-registration-job-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-hours-of-operations-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-identity-resolution-jobs-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-instances-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-integration-associations-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-integrations-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-layouts-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-media-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-metadata-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-metrics-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-name-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-notifications-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-object-types-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-onboarding-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-operations-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-overrides-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-pages-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-participant-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-phone-number-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-predefined-attributes-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-profiles-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-prompts-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-queues-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-quick-connects-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-recommender-filters-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-recommender-schemas-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-recommenders-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-related-items-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-routing-profiles-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-rules-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-security-profiles-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-segment-definitions-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-segment-streams-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-speaker-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-speaker-enrollment-job-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-start-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-stop-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-storage-config-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-subscriptions-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-tags-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-task-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-templates-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-test-cases-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-traffic-distribution-group-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-upload-jobs-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-use-cases-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-user-hierarchy-groups-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-users-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-values-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-version-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-versions-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-views-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-watchlist-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-workflows-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  overlays/amazon-connect-workspaces-api-overlay.yaml:
+    method: derived
+    evidence: declared in the artifact
+  packages/amazon-connect-packages.yml:
+    method: searched
+    evidence: declared in the artifact
+  patterns/amazon-connect-patterns.yml:
+    method: derived
+    evidence: declared in the artifact
   plans/amazon-connect-plans-pricing.yml:
     method: searched
     evidence: declared in the artifact
@@ -1164,9 +2937,15 @@ artifacts:
     method: derived
     evidence: openapi/amazon-connect
   rate-limits/amazon-connect-rate-limits.yml:
-    method: generated
+    method: searched
+    evidence: declared in the artifact
+  regulatory/amazon-connect-regulatory-posture.yml:
+    method: searched
     evidence: declared in the artifact
   rules/amazon-connect-jsonschema-spectral-rules.yml:
+    method: generated
+    evidence: declared in the artifact
+  rules/amazon-connect-rules.yml:
     method: generated
     evidence: declared in the artifact
   rules/amazon-connect-spectral-rules.yml:
@@ -1181,15 +2960,105 @@ artifacts:
   security/amazon-connect-vulnerability-disclosure.yml:
     method: searched
     evidence: declared in the artifact
+  skills/_index.yml:
+    method: generated
+    evidence: declared in the artifact
+  skills/amazon-connect-create-queue-and-place-call.md:
+    method: generated
+    evidence: declared in the artifact
+  skills/amazon-connect-create-routing-profile-and-assign.md:
+    method: generated
+    evidence: declared in the artifact
+  skills/amazon-connect-instance-overview.md:
+    method: generated
+    evidence: declared in the artifact
+  skills/amazon-connect-provision-queue-with-hours.md:
+    method: generated
+    evidence: declared in the artifact
+  skills/amazon-connect-provision-user.md:
+    method: generated
+    evidence: declared in the artifact
+  skills/amazon-connect-publish-contact-flow.md:
+    method: generated
+    evidence: declared in the artifact
+  skills/amazon-connect-queue-realtime-health.md:
+    method: generated
+    evidence: declared in the artifact
+  skills/amazon-connect-search-and-inspect-contact.md:
+    method: generated
+    evidence: declared in the artifact
+  skills/amazon-connect-start-chat-and-set-attributes.md:
+    method: generated
+    evidence: declared in the artifact
+  skills/amazon-connect-start-outbound-contact-and-track.md:
+    method: generated
+    evidence: declared in the artifact
+  skills/amazon-connect-start-task-and-stop.md:
+    method: generated
+    evidence: declared in the artifact
+  skills/amazon-connect-update-user-identity.md:
+    method: generated
+    evidence: declared in the artifact
   sla/amazon-connect-sla.yml:
     method: generated
     evidence: declared in the artifact
+  smithy/appintegrations-2020-07-29.json:
+    method: harvested
+    evidence: byte-identical to https://raw.githubusercontent.com/aws/api-models-aws/3cd98287b471c106254abd89279cc87308d38bfd/models/appintegrations/service/2020-07-29/appintegrations-2020-07-29.json
+      (sha256 dc7212bc8e7c, fetched 2026-11-11T21:07:48+00:00)
   smithy/connect-2017-08-08.json:
+    method: harvested
+    evidence: byte-identical to https://raw.githubusercontent.com/aws/api-models-aws/3cd98287b471c106254abd89279cc87308d38bfd/models/connect/service/2017-08-08/connect-2017-08-08.json
+      (sha256 3fe9bb48bce0, fetched 2026-11-11T21:07:42+00:00)
+  smithy/connect-contact-lens-2020-08-21.json:
+    method: harvested
+    evidence: byte-identical to https://raw.githubusercontent.com/aws/api-models-aws/3cd98287b471c106254abd89279cc87308d38bfd/models/connect-contact-lens/service/2020-08-21/connect-contact-lens-2020-08-21.json
+      (sha256 44ce31ca00d8, fetched 2026-11-11T21:07:42+00:00)
+  smithy/connectcampaigns-2021-01-30.json:
+    method: harvested
+    evidence: byte-identical to https://raw.githubusercontent.com/aws/api-models-aws/3cd98287b471c106254abd89279cc87308d38bfd/models/connectcampaigns/service/2021-01-30/connectcampaigns-2021-01-30.json
+      (sha256 40e4834e444a, fetched 2026-11-11T21:07:44+00:00)
+  smithy/connectcampaignsv2-2024-04-23.json:
+    method: harvested
+    evidence: byte-identical to https://raw.githubusercontent.com/aws/api-models-aws/3cd98287b471c106254abd89279cc87308d38bfd/models/connectcampaignsv2/service/2024-04-23/connectcampaignsv2-2024-04-23.json
+      (sha256 b9d288d8d474, fetched 2026-11-11T21:07:45+00:00)
+  smithy/connectcases-2022-10-03.json:
+    method: harvested
+    evidence: byte-identical to https://raw.githubusercontent.com/aws/api-models-aws/3cd98287b471c106254abd89279cc87308d38bfd/models/connectcases/service/2022-10-03/connectcases-2022-10-03.json
+      (sha256 71b97c6b64cd, fetched 2026-11-11T21:07:44+00:00)
+  smithy/connectparticipant-2018-09-07.json:
+    method: harvested
+    evidence: byte-identical to https://raw.githubusercontent.com/aws/api-models-aws/3cd98287b471c106254abd89279cc87308d38bfd/models/connectparticipant/service/2018-09-07/connectparticipant-2018-09-07.json
+      (sha256 b7c672986d99, fetched 2026-11-11T21:07:46+00:00)
+  smithy/customer-profiles-2020-08-15.json:
+    method: harvested
+    evidence: byte-identical to https://raw.githubusercontent.com/aws/api-models-aws/3cd98287b471c106254abd89279cc87308d38bfd/models/customer-profiles/service/2020-08-15/customer-profiles-2020-08-15.json
+      (sha256 3d84338686da, fetched 2026-11-11T21:07:47+00:00)
+  smithy/voice-id-2021-09-27.json:
+    method: harvested
+    evidence: byte-identical to https://raw.githubusercontent.com/aws/api-models-aws/3cd98287b471c106254abd89279cc87308d38bfd/models/voice-id/service/2021-09-27/voice-id-2021-09-27.json
+      (sha256 6773374810e7, fetched 2026-11-11T21:07:49+00:00)
+  terms/amazon-connect-terms-of-service.yml:
+    method: harvested
+    evidence: declared in the artifact
+  vendors/amazon-connect-vendors.yml:
     method: unknown
     evidence: no authorship recorded
   vocabulary/amazon-connect-vocabulary.yaml:
     method: unknown
     evidence: no authorship recorded
   vocabulary/amazon-connect-vocabulary.yml:
+    method: derived
+    evidence: declared in the artifact
+  well-known/amazon-connect-aws-mcp-oauth-protected-resource.json:
+    method: unknown
+    evidence: no authorship recorded
+  well-known/amazon-connect-repost-security.txt:
+    method: unknown
+    evidence: no authorship recorded
+  well-known/amazon-connect-security.txt:
+    method: unknown
+    evidence: no authorship recorded
+  well-known/amazon-connect-well-known.yml:
     method: unknown
     evidence: no authorship recorded

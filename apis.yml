@@ -21,21 +21,23 @@ accessModel:
   try_now: false
   public: false
   label: Paid
-  confidence: medium
+  confidence: high
+  probe_state: covered
   source:
   - plans
   - authentication
+  - rate-limits
   - security
-  generated: '2026-11-06'
+  generated: '2026-11-13'
   method: derived
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-connect.png
 specificationVersion: '0.23'
-description: Amazon Connect is a cloud-based contact center service that makes it easy to set up and manage
-  a customer contact center and provide reliable customer engagement at any scale, with omnichannel support
-  for voice, chat, email, and task management. It includes AI-powered features for agent assistance, customer
-  profiles, conversation analytics, and outbound campaign management.
+description: Amazon Connect is the Amazon Web Services (AWS) family of agentic AI customer-experience applications. Its contact center product,
+  marketed as Amazon Connect Customer, is a pay-as-you-go cloud contact center with omnichannel voice, chat, email, SMS and task routing, AI agents
+  and agent assistance (Amazon Q in Connect), Contact Lens conversational analytics, Customer Profiles, Cases, Voice ID and outbound campaigns,
+  all programmable through the Amazon Connect service APIs, the AWS SDKs and CLI, and the Streams and ChatJS client SDKs.
 created: '2024-01-15'
-modified: '2026-09-16'
+modified: '2026-11-11'
 tags:
 - Amazon Web Services
 - Chat
@@ -52,1163 +54,66 @@ tags_raw:
 - Voice
 - AI
 - Omnichannel
-apis:
-- name: Amazon Connect Streams SDK
-  description: >-
-    Amazon Connect Streams is a browser-based integration API and JavaScript SDK that enables embedding
-    and controlling the Amazon Connect Contact Control Panel (CCP) within your web application or CRM
-    system.
-  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - SDK
-  - JavaScript
-  - Browser
-  - Contact Center
-  properties:
-  - type: SDKs
-    url: https://github.com/amazon-connect/amazon-connect-streams
-    title: JavaScript Streams SDK
-  - type: SDKs
-    url: https://www.npmjs.com/package/amazon-connect-streams
-    title: npm Package
-  - type: CodeExamples
-    url: https://github.com/amazon-connect/amazon-connect-snippets
-    title: Code Snippets
-  - type: CodeExamples
-    url: https://github.com/amazon-connect/amazon-connect-chat-ui-examples
-    title: Chat UI Examples
-  - type: SDKs
-    url: https://github.com/amazon-connect/amazon-connect-chatjs
-    title: JavaScript Chat SDK
-  - type: SDKs
-    url: https://github.com/amazon-connect/amazon-connect-chat-ios
-    title: iOS Chat SDK
-  - type: SDKs
-    url: https://github.com/amazon-connect/amazon-connect-chat-android
-    title: Android Chat SDK
-  - type: SDKs
-    url: https://github.com/amazon-connect/AmazonConnectSDK
-    title: Amazon Connect SDK
-  - type: Tutorials
-    url: https://github.com/amazon-connect/amazon-connect-workshops
-    title: Amazon Connect Workshops
-- name: Amazon AppIntegrations API
-  description: >-
-    The Amazon AppIntegrations service enables you to configure and reuse connections to external applications,
-    powering third-party integrations in the Amazon Connect agent workspace.
-  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_AppIntegrations_Service.html
-  baseURL: https://app-integrations.amazonaws.com
-  tags:
-  - Integration
-  - Amazon Web Services
-  - Contact Center
-  tags_raw:
-  - Integrations
-  - AWS
-  - Contact Center
-  properties:
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_AppIntegrations_Service.html
-  - type: APIReference
-    url: https://docs.aws.amazon.com/appintegrations/latest/APIReference/
-- name: Amazon Connect Contact Lens API
-  description: >-
-    Amazon Connect Contact Lens enables you to analyze conversations between customers and agents using
-    speech transcription, natural language processing, and intelligent search capabilities. It performs
-    sentiment analysis, detects issues, and enables automatic categorization of contacts with both real-time
-    and post-call analytics.
-  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Contact_Lens.html
-  baseURL: https://contact-lens.amazonaws.com
-  tags:
-  - Analytics
-  - Artificial Intelligence
-  - Contact Center
-  - Natural Language Processing
-  tags_raw:
-  - Analytics
-  - AI
-  - Contact Center
-  - NLP
-  properties:
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Contact_Lens.html
-  - type: APIReference
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Contact_Lens.html
-- name: Amazon Connect Outbound Campaigns API
-  description: >-
-    With the outbound campaigns feature of Amazon Connect, you can create high-volume outbound campaigns
-    for appointment reminders, telemarketing, subscription renewals, or debt collection.
-  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Outbound_Campaigns.html
-  baseURL: https://connect-campaigns.amazonaws.com
-  tags:
-  - Outbound
-  - Campaigns
-  - Contact Center
-  properties:
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Outbound_Campaigns.html
-  - type: APIReference
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Outbound_Campaigns.html
-- name: Amazon Connect Outbound Campaigns V2 API
-  description: >-
-    The outbound campaigns V2 API provides an updated interface for creating high-volume outbound campaigns
-    including multi-channel support and availability in all Amazon Connect regions.
-  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Outbound_Campaigns_V2.html
-  baseURL: https://connect-campaigns.amazonaws.com
-  tags:
-  - Outbound
-  - Campaigns
-  - Contact Center
-  properties:
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Outbound_Campaigns_V2.html
-  - type: APIReference
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Outbound_Campaigns_V2.html
-- name: Amazon Connect Cases API
-  description: >-
-    With Amazon Connect Cases, agents can track and manage customer issues that require multiple interactions,
-    follow-up tasks, and teams in your contact center. A case represents a customer issue including the
-    steps and interactions taken to resolve it.
-  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Cases.html
-  baseURL: https://cases.amazonaws.com
-  tags:
-  - Cases
-  - Case Management
-  - Contact Center
-  properties:
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Cases.html
-  - type: APIReference
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Cases.html
-- name: Amazon Connect Participant Service API
-  description: >-
-    The Amazon Connect Participant Service enables managing chat participants including agents, customers,
-    and managers. Use it to send messages and events, manage connection state, share attachments, and
-    retrieve chat transcripts within a chat contact.
-  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Participant_Service.html
-  baseURL: https://participant.connect.amazonaws.com
-  tags:
-  - Chat
-  - Participants
-  - Contact Center
-  properties:
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Participant_Service.html
-  - type: APIReference
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Participant_Service.html
-- name: Amazon Connect Customer Profiles API
-  description: >-
-    Amazon Connect Customer Profiles provides a unified customer profile for your contact center with
-    pre-built connectors powered by AppFlow that make it easy to combine customer information from third-party
-    applications such as Salesforce (CRM), ServiceNow (ITSM), and ERP systems with contact history from
-    Amazon Connect.
-  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Customer_Profiles.html
-  baseURL: https://profile.profile.amazonaws.com
-  tags:
-  - Customer Profiles
-  - CRM
-  - Contact Center
-  properties:
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Customer_Profiles.html
-  - type: APIReference
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Customer_Profiles.html
-- name: Amazon Q Connect API
-  description: >-
-    Amazon Q in Connect is a generative AI customer service assistant built on Amazon Bedrock. It provides
-    real-time recommendations to help contact center agents resolve customer issues quickly and accurately
-    by detecting customer intent and providing immediate generative responses, suggested actions, and
-    links to relevant documents.
-  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Q_Connect.html
-  baseURL: https://wisdom.amazonaws.com
-  tags:
-  - Artificial Intelligence
-  - Generative AI
-  - Agent Assist
-  - Contact Center
-  tags_raw:
-  - AI
-  - Generative AI
-  - Agent Assist
-  - Contact Center
-  properties:
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Q_Connect.html
-  - type: APIReference
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Q_Connect.html
-- name: Amazon Voice ID API
-  description: >-
-    Amazon Connect Voice ID provides real-time caller authentication and fraud risk detection to make
-    voice interactions in contact centers more secure and efficient. Note - Voice ID end of support is
-    scheduled for May 20, 2026.
-  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Voice_ID.html
-  baseURL: https://voiceid.amazonaws.com
-  tags:
-  - Voice
-  - Authentication
-  - Fraud Prevention
-  - Contact Center
-  tags_raw:
-  - Voice
-  - Authentication
-  - Fraud Detection
-  - Contact Center
-  properties:
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Voice_ID.html
-  - type: APIReference
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Voice_ID.html
-- aid: amazon-connect:amazon-connect-agent-statuses-api
-  name: Amazon Connect Agent Statuses API
-  description: Operations for managing agent status configurations
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  baseURL: https://connect.amazonaws.com
-  tags:
-  - Agent Statuses
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-agent-statuses-api-openapi.yml
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  - type: JSONSchema
-    url: json-schema/amazon-connect-instance-schema.json
-  - type: JSONLD
-    url: json-ld/amazon-connect-context.jsonld
-  - type: Pricing
-    url: https://aws.amazon.com/connect/pricing/
-  - type: GettingStarted
-    url: https://aws.amazon.com/connect/getting-started/
-  - type: FAQ
-    url: https://aws.amazon.com/connect/faqs/
-  - type: APIReference
-    url: https://docs.aws.amazon.com/connect/latest/APIReference/
-  - type: CLI
-    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
-  - type: Security
-    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
-  - type: JSONSchema
-    url: json-schema/user-schema.json
-  - type: JSONSchema
-    url: json-schema/queue-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-schema.json
-  - type: JSONSchema
-    url: json-schema/routing-profile-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-flow-schema.json
-  - type: JSONSchema
-    url: json-schema/instance-schema.json
-- aid: amazon-connect:amazon-connect-authentication-api
-  name: Amazon Connect Authentication API
-  description: Operations for authentication and federation
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  baseURL: https://connect.amazonaws.com
-  tags:
-  - Authentication
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-authentication-api-openapi.yml
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  - type: JSONSchema
-    url: json-schema/amazon-connect-instance-schema.json
-  - type: JSONLD
-    url: json-ld/amazon-connect-context.jsonld
-  - type: Pricing
-    url: https://aws.amazon.com/connect/pricing/
-  - type: GettingStarted
-    url: https://aws.amazon.com/connect/getting-started/
-  - type: FAQ
-    url: https://aws.amazon.com/connect/faqs/
-  - type: APIReference
-    url: https://docs.aws.amazon.com/connect/latest/APIReference/
-  - type: CLI
-    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
-  - type: Security
-    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
-  - type: JSONSchema
-    url: json-schema/user-schema.json
-  - type: JSONSchema
-    url: json-schema/queue-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-schema.json
-  - type: JSONSchema
-    url: json-schema/routing-profile-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-flow-schema.json
-  - type: JSONSchema
-    url: json-schema/instance-schema.json
-- aid: amazon-connect:amazon-connect-contact-flows-api
-  name: Amazon Connect Contact Flows API
-  description: Operations for managing contact flows
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  baseURL: https://connect.amazonaws.com
-  tags:
-  - Contact Flows
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-contact-flows-api-openapi.yml
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  - type: JSONSchema
-    url: json-schema/amazon-connect-instance-schema.json
-  - type: JSONLD
-    url: json-ld/amazon-connect-context.jsonld
-  - type: Pricing
-    url: https://aws.amazon.com/connect/pricing/
-  - type: GettingStarted
-    url: https://aws.amazon.com/connect/getting-started/
-  - type: FAQ
-    url: https://aws.amazon.com/connect/faqs/
-  - type: APIReference
-    url: https://docs.aws.amazon.com/connect/latest/APIReference/
-  - type: CLI
-    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
-  - type: Security
-    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
-  - type: JSONSchema
-    url: json-schema/user-schema.json
-  - type: JSONSchema
-    url: json-schema/queue-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-schema.json
-  - type: JSONSchema
-    url: json-schema/routing-profile-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-flow-schema.json
-  - type: JSONSchema
-    url: json-schema/instance-schema.json
-- aid: amazon-connect:amazon-connect-contacts-api
-  name: Amazon Connect Contacts API
-  description: Operations for managing contacts and contact interactions
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  baseURL: https://connect.amazonaws.com
-  tags:
-  - Contacts
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-contacts-api-openapi.yml
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  - type: JSONSchema
-    url: json-schema/amazon-connect-instance-schema.json
-  - type: JSONLD
-    url: json-ld/amazon-connect-context.jsonld
-  - type: Pricing
-    url: https://aws.amazon.com/connect/pricing/
-  - type: GettingStarted
-    url: https://aws.amazon.com/connect/getting-started/
-  - type: FAQ
-    url: https://aws.amazon.com/connect/faqs/
-  - type: APIReference
-    url: https://docs.aws.amazon.com/connect/latest/APIReference/
-  - type: CLI
-    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
-  - type: Security
-    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
-  - type: JSONSchema
-    url: json-schema/user-schema.json
-  - type: JSONSchema
-    url: json-schema/queue-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-schema.json
-  - type: JSONSchema
-    url: json-schema/routing-profile-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-flow-schema.json
-  - type: JSONSchema
-    url: json-schema/instance-schema.json
-- aid: amazon-connect:amazon-connect-hours-of-operations-api
-  name: Amazon Connect Hours of Operations API
-  description: Operations for managing hours of operation configurations
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  baseURL: https://connect.amazonaws.com
-  tags:
-  - Hours of Operations
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-hours-of-operations-api-openapi.yml
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  - type: JSONSchema
-    url: json-schema/amazon-connect-instance-schema.json
-  - type: JSONLD
-    url: json-ld/amazon-connect-context.jsonld
-  - type: Pricing
-    url: https://aws.amazon.com/connect/pricing/
-  - type: GettingStarted
-    url: https://aws.amazon.com/connect/getting-started/
-  - type: FAQ
-    url: https://aws.amazon.com/connect/faqs/
-  - type: APIReference
-    url: https://docs.aws.amazon.com/connect/latest/APIReference/
-  - type: CLI
-    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
-  - type: Security
-    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
-  - type: JSONSchema
-    url: json-schema/user-schema.json
-  - type: JSONSchema
-    url: json-schema/queue-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-schema.json
-  - type: JSONSchema
-    url: json-schema/routing-profile-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-flow-schema.json
-  - type: JSONSchema
-    url: json-schema/instance-schema.json
-- aid: amazon-connect:amazon-connect-instances-api
-  name: Amazon Connect Instances API
-  description: Operations for managing Amazon Connect instances
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  baseURL: https://connect.amazonaws.com
-  tags:
-  - Instances
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-instances-api-openapi.yml
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  - type: JSONSchema
-    url: json-schema/amazon-connect-instance-schema.json
-  - type: JSONLD
-    url: json-ld/amazon-connect-context.jsonld
-  - type: Pricing
-    url: https://aws.amazon.com/connect/pricing/
-  - type: GettingStarted
-    url: https://aws.amazon.com/connect/getting-started/
-  - type: FAQ
-    url: https://aws.amazon.com/connect/faqs/
-  - type: APIReference
-    url: https://docs.aws.amazon.com/connect/latest/APIReference/
-  - type: CLI
-    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
-  - type: Security
-    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
-  - type: JSONSchema
-    url: json-schema/user-schema.json
-  - type: JSONSchema
-    url: json-schema/queue-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-schema.json
-  - type: JSONSchema
-    url: json-schema/routing-profile-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-flow-schema.json
-  - type: JSONSchema
-    url: json-schema/instance-schema.json
-- aid: amazon-connect:amazon-connect-metrics-api
-  name: Amazon Connect Metrics API
-  description: Operations for retrieving real-time and historical metrics
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  baseURL: https://connect.amazonaws.com
-  tags:
-  - Metrics
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-metrics-api-openapi.yml
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  - type: JSONSchema
-    url: json-schema/amazon-connect-instance-schema.json
-  - type: JSONLD
-    url: json-ld/amazon-connect-context.jsonld
-  - type: Pricing
-    url: https://aws.amazon.com/connect/pricing/
-  - type: GettingStarted
-    url: https://aws.amazon.com/connect/getting-started/
-  - type: FAQ
-    url: https://aws.amazon.com/connect/faqs/
-  - type: APIReference
-    url: https://docs.aws.amazon.com/connect/latest/APIReference/
-  - type: CLI
-    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
-  - type: Security
-    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
-  - type: JSONSchema
-    url: json-schema/user-schema.json
-  - type: JSONSchema
-    url: json-schema/queue-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-schema.json
-  - type: JSONSchema
-    url: json-schema/routing-profile-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-flow-schema.json
-  - type: JSONSchema
-    url: json-schema/instance-schema.json
-- aid: amazon-connect:amazon-connect-queues-api
-  name: Amazon Connect Queues API
-  description: Operations for managing queues
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  baseURL: https://connect.amazonaws.com
-  tags:
-  - Queues
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-queues-api-openapi.yml
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  - type: JSONSchema
-    url: json-schema/amazon-connect-instance-schema.json
-  - type: JSONLD
-    url: json-ld/amazon-connect-context.jsonld
-  - type: Pricing
-    url: https://aws.amazon.com/connect/pricing/
-  - type: GettingStarted
-    url: https://aws.amazon.com/connect/getting-started/
-  - type: FAQ
-    url: https://aws.amazon.com/connect/faqs/
-  - type: APIReference
-    url: https://docs.aws.amazon.com/connect/latest/APIReference/
-  - type: CLI
-    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
-  - type: Security
-    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
-  - type: JSONSchema
-    url: json-schema/user-schema.json
-  - type: JSONSchema
-    url: json-schema/queue-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-schema.json
-  - type: JSONSchema
-    url: json-schema/routing-profile-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-flow-schema.json
-  - type: JSONSchema
-    url: json-schema/instance-schema.json
-- aid: amazon-connect:amazon-connect-routing-profiles-api
-  name: Amazon Connect Routing Profiles API
-  description: Operations for managing routing profiles
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  baseURL: https://connect.amazonaws.com
-  tags:
-  - Routing Profiles
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-routing-profiles-api-openapi.yml
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  - type: JSONSchema
-    url: json-schema/amazon-connect-instance-schema.json
-  - type: JSONLD
-    url: json-ld/amazon-connect-context.jsonld
-  - type: Pricing
-    url: https://aws.amazon.com/connect/pricing/
-  - type: GettingStarted
-    url: https://aws.amazon.com/connect/getting-started/
-  - type: FAQ
-    url: https://aws.amazon.com/connect/faqs/
-  - type: APIReference
-    url: https://docs.aws.amazon.com/connect/latest/APIReference/
-  - type: CLI
-    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
-  - type: Security
-    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
-  - type: JSONSchema
-    url: json-schema/user-schema.json
-  - type: JSONSchema
-    url: json-schema/queue-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-schema.json
-  - type: JSONSchema
-    url: json-schema/routing-profile-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-flow-schema.json
-  - type: JSONSchema
-    url: json-schema/instance-schema.json
-- aid: amazon-connect:amazon-connect-security-profiles-api
-  name: Amazon Connect Security Profiles API
-  description: Operations for managing security profiles
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  baseURL: https://connect.amazonaws.com
-  tags:
-  - Security Profiles
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-security-profiles-api-openapi.yml
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  - type: JSONSchema
-    url: json-schema/amazon-connect-instance-schema.json
-  - type: JSONLD
-    url: json-ld/amazon-connect-context.jsonld
-  - type: Pricing
-    url: https://aws.amazon.com/connect/pricing/
-  - type: GettingStarted
-    url: https://aws.amazon.com/connect/getting-started/
-  - type: FAQ
-    url: https://aws.amazon.com/connect/faqs/
-  - type: APIReference
-    url: https://docs.aws.amazon.com/connect/latest/APIReference/
-  - type: CLI
-    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
-  - type: Security
-    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
-  - type: JSONSchema
-    url: json-schema/user-schema.json
-  - type: JSONSchema
-    url: json-schema/queue-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-schema.json
-  - type: JSONSchema
-    url: json-schema/routing-profile-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-flow-schema.json
-  - type: JSONSchema
-    url: json-schema/instance-schema.json
-- aid: amazon-connect:amazon-connect-tags-api
-  name: Amazon Connect Tags API
-  description: Operations for tagging Amazon Connect resources
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  baseURL: https://connect.amazonaws.com
-  tags:
-  - Tags
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-tags-api-openapi.yml
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  - type: JSONSchema
-    url: json-schema/amazon-connect-instance-schema.json
-  - type: JSONLD
-    url: json-ld/amazon-connect-context.jsonld
-  - type: Pricing
-    url: https://aws.amazon.com/connect/pricing/
-  - type: GettingStarted
-    url: https://aws.amazon.com/connect/getting-started/
-  - type: FAQ
-    url: https://aws.amazon.com/connect/faqs/
-  - type: APIReference
-    url: https://docs.aws.amazon.com/connect/latest/APIReference/
-  - type: CLI
-    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
-  - type: Security
-    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
-  - type: JSONSchema
-    url: json-schema/user-schema.json
-  - type: JSONSchema
-    url: json-schema/queue-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-schema.json
-  - type: JSONSchema
-    url: json-schema/routing-profile-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-flow-schema.json
-  - type: JSONSchema
-    url: json-schema/instance-schema.json
-- aid: amazon-connect:amazon-connect-users-api
-  name: Amazon Connect Users API
-  description: Operations for managing Amazon Connect users and agents
-  humanURL: >-
-    https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  baseURL: https://connect.amazonaws.com
-  tags:
-  - User
-  tags_raw:
-  - Users
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-users-api-openapi.yml
-  - type: Documentation
-    url: >-
-      https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
-  - type: JSONSchema
-    url: json-schema/amazon-connect-instance-schema.json
-  - type: JSONLD
-    url: json-ld/amazon-connect-context.jsonld
-  - type: Pricing
-    url: https://aws.amazon.com/connect/pricing/
-  - type: GettingStarted
-    url: https://aws.amazon.com/connect/getting-started/
-  - type: FAQ
-    url: https://aws.amazon.com/connect/faqs/
-  - type: APIReference
-    url: https://docs.aws.amazon.com/connect/latest/APIReference/
-  - type: CLI
-    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
-  - type: Security
-    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
-  - type: JSONSchema
-    url: json-schema/user-schema.json
-  - type: JSONSchema
-    url: json-schema/queue-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-schema.json
-  - type: JSONSchema
-    url: json-schema/routing-profile-schema.json
-  - type: JSONSchema
-    url: json-schema/contact-flow-schema.json
-  - type: JSONSchema
-    url: json-schema/instance-schema.json
-- aid: amazon-connect:amazon-connect-agent-status-api
-  name: Amazon Connect Connect Agent Status API
-  description: >-
-    The Connect Agent Status API from Amazon Connect — 2 operation(s) for connect agent status.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Agent Status
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-agent-status-api-openapi.yml
-- aid: amazon-connect:amazon-connect-alias-api
-  name: Amazon Connect Connect Alias API
-  description: The Connect Alias API from Amazon Connect — 4 operation(s) for connect alias.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Alias
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-alias-api-openapi.yml
-- aid: amazon-connect:amazon-connect-association-api
-  name: Amazon Connect Connect Association API
-  description: >-
-    The Connect Association API from Amazon Connect — 1 operation(s) for connect association.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Association
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-association-api-openapi.yml
-- aid: amazon-connect:amazon-connect-attached-files-api
-  name: Amazon Connect Connect Attached Files API
-  description: >-
-    The Connect Attached Files API from Amazon Connect — 2 operation(s) for connect attached files.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Attached Files
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-attached-files-api-openapi.yml
-- aid: amazon-connect:amazon-connect-attached-files-configurations-api
-  name: Amazon Connect Connect Attached Files Configurations API
-  description: >-
-    The Connect Attached Files Configurations API from Amazon Connect — 2 operation(s) for connect attached
-    files configurations.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Attached Files Configurations
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-attached-files-configurations-api-openapi.yml
-- aid: amazon-connect:amazon-connect-attributes-api
-  name: Amazon Connect Connect Attributes API
-  description: The Connect Attributes API from Amazon Connect — 3 operation(s) for connect attributes.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Attributes
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-attributes-api-openapi.yml
-- aid: amazon-connect:amazon-connect-contact-evaluations-api
-  name: Amazon Connect Connect Contact Evaluations API
-  description: >-
-    The Connect Contact Evaluations API from Amazon Connect — 2 operation(s) for connect contact evaluations.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Contact Evaluations
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-contact-evaluations-api-openapi.yml
-- aid: amazon-connect:amazon-connect-contact-flow-modules-api
-  name: Amazon Connect Connect Contact Flow Modules API
-  description: >-
-    The Connect Contact Flow Modules API from Amazon Connect — 2 operation(s) for connect contact flow
-    modules.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Contact Flow Modules
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-contact-flow-modules-api-openapi.yml
-- aid: amazon-connect:amazon-connect-content-api
-  name: Amazon Connect Connect Content API
-  description: The Connect Content API from Amazon Connect — 3 operation(s) for connect content.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Content
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-content-api-openapi.yml
-- aid: amazon-connect:amazon-connect-data-tables-api
-  name: Amazon Connect Connect Data Tables API
-  description: >-
-    The Connect Data Tables API from Amazon Connect — 2 operation(s) for connect data tables.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Data Tables
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-data-tables-api-openapi.yml
-- aid: amazon-connect:amazon-connect-email-addresses-api
-  name: Amazon Connect Connect Email Addresses API
-  description: >-
-    The Connect Email Addresses API from Amazon Connect — 3 operation(s) for connect email addresses.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Email Addresses
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-email-addresses-api-openapi.yml
-- aid: amazon-connect:amazon-connect-evaluation-forms-api
-  name: Amazon Connect Connect Evaluation Forms API
-  description: >-
-    The Connect Evaluation Forms API from Amazon Connect — 2 operation(s) for connect evaluation forms.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Evaluation Forms
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-evaluation-forms-api-openapi.yml
-- aid: amazon-connect:amazon-connect-extraction-definitions-api
-  name: Amazon Connect Connect Extraction Definitions API
-  description: >-
-    The Connect Extraction Definitions API from Amazon Connect — 2 operation(s) for connect extraction
-    definitions.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Extraction Definitions
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-extraction-definitions-api-openapi.yml
-- aid: amazon-connect:amazon-connect-flow-associations-api
-  name: Amazon Connect Connect Flow Associations API
-  description: >-
-    The Connect Flow Associations API from Amazon Connect — 2 operation(s) for connect flow associations.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Flow Associations
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-flow-associations-api-openapi.yml
-- aid: amazon-connect:amazon-connect-integration-associations-api
-  name: Amazon Connect Connect Integration Associations API
-  description: >-
-    The Connect Integration Associations API from Amazon Connect — 2 operation(s) for connect integration
-    associations.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Integration Associations
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-integration-associations-api-openapi.yml
-- aid: amazon-connect:amazon-connect-media-api
-  name: Amazon Connect Connect Media API
-  description: The Connect Media API from Amazon Connect — 1 operation(s) for connect media.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Media
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-media-api-openapi.yml
-- aid: amazon-connect:amazon-connect-metadata-api
-  name: Amazon Connect Connect Metadata API
-  description: The Connect Metadata API from Amazon Connect — 6 operation(s) for connect metadata.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Metadata
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-metadata-api-openapi.yml
-- aid: amazon-connect:amazon-connect-name-api
-  name: Amazon Connect Connect Name API
-  description: The Connect Name API from Amazon Connect — 5 operation(s) for connect name.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Name
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-name-api-openapi.yml
-- aid: amazon-connect:amazon-connect-notifications-api
-  name: Amazon Connect Connect Notifications API
-  description: >-
-    The Connect Notifications API from Amazon Connect — 4 operation(s) for connect notifications.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Notifications
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-notifications-api-openapi.yml
-- aid: amazon-connect:amazon-connect-operations-api
-  name: Amazon Connect Connect Operations API
-  description: >-
-    The Connect Operations API from Amazon Connect — 133 operation(s) for connect operations.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Operations
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-operations-api-openapi.yml
-- aid: amazon-connect:amazon-connect-overrides-api
-  name: Amazon Connect Connect Overrides API
-  description: The Connect Overrides API from Amazon Connect — 2 operation(s) for connect overrides.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Overrides
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-overrides-api-openapi.yml
-- aid: amazon-connect:amazon-connect-pages-api
-  name: Amazon Connect Connect Pages API
-  description: The Connect Pages API from Amazon Connect — 2 operation(s) for connect pages.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Pages
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-pages-api-openapi.yml
-- aid: amazon-connect:amazon-connect-phone-number-api
-  name: Amazon Connect Connect Phone Number API
-  description: >-
-    The Connect Phone Number API from Amazon Connect — 5 operation(s) for connect phone number.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Phone Number
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-phone-number-api-openapi.yml
-- aid: amazon-connect:amazon-connect-predefined-attributes-api
-  name: Amazon Connect Connect Predefined Attributes API
-  description: >-
-    The Connect Predefined Attributes API from Amazon Connect — 2 operation(s) for connect predefined
-    attributes.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Predefined Attributes
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-predefined-attributes-api-openapi.yml
-- aid: amazon-connect:amazon-connect-prompts-api
-  name: Amazon Connect Connect Prompts API
-  description: The Connect Prompts API from Amazon Connect — 2 operation(s) for connect prompts.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Prompts
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-prompts-api-openapi.yml
-- aid: amazon-connect:amazon-connect-quick-connects-api
-  name: Amazon Connect Connect Quick Connects API
-  description: >-
-    The Connect Quick Connects API from Amazon Connect — 3 operation(s) for connect quick connects.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Quick Connects
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-quick-connects-api-openapi.yml
-- aid: amazon-connect:amazon-connect-rules-api
-  name: Amazon Connect Connect Rules API
-  description: The Connect Rules API from Amazon Connect — 2 operation(s) for connect rules.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Rules
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-rules-api-openapi.yml
-- aid: amazon-connect:amazon-connect-storage-config-api
-  name: Amazon Connect Connect Storage Config API
-  description: >-
-    The Connect Storage Config API from Amazon Connect — 2 operation(s) for connect storage config.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Storage Config
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-storage-config-api-openapi.yml
-- aid: amazon-connect:amazon-connect-task-api
-  name: Amazon Connect Connect Task API
-  description: The Connect Task API from Amazon Connect — 2 operation(s) for connect task.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Task
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-task-api-openapi.yml
-- aid: amazon-connect:amazon-connect-test-cases-api
-  name: Amazon Connect Connect Test Cases API
-  description: The Connect Test Cases API from Amazon Connect — 2 operation(s) for connect test cases.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Test Cases
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-test-cases-api-openapi.yml
-- aid: amazon-connect:amazon-connect-traffic-distribution-group-api
-  name: Amazon Connect Connect Traffic Distribution Group API
-  description: >-
-    The Connect Traffic Distribution Group API from Amazon Connect — 2 operation(s) for connect traffic
-    distribution group.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Traffic Distribution Group
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-traffic-distribution-group-api-openapi.yml
-- aid: amazon-connect:amazon-connect-use-cases-api
-  name: Amazon Connect Connect Use Cases API
-  description: The Connect Use Cases API from Amazon Connect — 2 operation(s) for connect use cases.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Use Cases
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-use-cases-api-openapi.yml
-- aid: amazon-connect:amazon-connect-user-hierarchy-groups-api
-  name: Amazon Connect Connect User Hierarchy Groups API
-  description: >-
-    The Connect User Hierarchy Groups API from Amazon Connect — 2 operation(s) for connect user hierarchy
-    groups.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect User Hierarchy Groups
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-user-hierarchy-groups-api-openapi.yml
-- aid: amazon-connect:amazon-connect-values-api
-  name: Amazon Connect Connect Values API
-  description: The Connect Values API from Amazon Connect — 8 operation(s) for connect values.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Values
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-values-api-openapi.yml
-- aid: amazon-connect:amazon-connect-version-api
-  name: Amazon Connect Connect Version API
-  description: The Connect Version API from Amazon Connect — 4 operation(s) for connect version.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Version
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-version-api-openapi.yml
-- aid: amazon-connect:amazon-connect-versions-api
-  name: Amazon Connect Connect Versions API
-  description: The Connect Versions API from Amazon Connect — 5 operation(s) for connect versions.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Versions
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-versions-api-openapi.yml
-- aid: amazon-connect:amazon-connect-views-api
-  name: Amazon Connect Connect Views API
-  description: The Connect Views API from Amazon Connect — 2 operation(s) for connect views.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Views
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-views-api-openapi.yml
-- aid: amazon-connect:amazon-connect-workspaces-api
-  name: Amazon Connect Connect Workspaces API
-  description: The Connect Workspaces API from Amazon Connect — 2 operation(s) for connect workspaces.
-  humanURL: https://github.com/amazon-connect/amazon-connect-streams
-  baseURL: https://github.com/amazon-connect/amazon-connect-streams
-  tags:
-  - Connect Workspaces
-  properties:
-  - type: OpenAPI
-    url: openapi/amazon-connect-workspaces-api-openapi.yml
+maintainers:
+- FN: Kin Lane
+  email: kin@apievangelist.com
 common:
+- type: AgentSkill
+  url: skills/_index.yml
+- type: Components
+  url: components/amazon-connect-components.yml
+- type: ErrorCatalog
+  url: errors/amazon-connect-error-codes.yml
+- type: Overlay
+  url: overlays/amazon-connect-agent-status-api-overlay.yaml
+- type: ToolCrosswalk
+  url: mcp/amazon-connect-tool-crosswalk.yml
+- type: MCPServer
+  url: mcp/amazon-connect-mcp.yml
+- type: IntegrationEdges
+  url: integrations/amazon-connect-integration-edges.yml
+- type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- type: Spectral
+  url: rules/amazon-connect-spectral-rules.yml
+- type: Spectral
+  url: rules/amazon-connect-rules.yml
+- type: Spectral
+  url: rules/amazon-connect-jsonschema-spectral-rules.yml
+- type: Vocabulary
+  url: vocabulary/amazon-connect-vocabulary.yml
+- type: DataModel
+  url: data-model/amazon-connect-data-model.yml
+- type: CLI
+  url: cli/amazon-connect-cli.yml
+- type: ChangeLog
+  url: changelog/amazon-connect-changelog.yml
+- type: Idempotency
+  url: conventions/amazon-connect-conventions.yml
+- type: Conventions
+  url: conventions/amazon-connect-conventions.yml
+- type: Lifecycle
+  url: lifecycle/amazon-connect-lifecycle.yml
+- type: ErrorCatalog
+  url: errors/amazon-connect-problem-types.yml
+- type: Conformance
+  url: conformance/amazon-connect-conformance.yml
+- type: LLMsTxt
+  url: llms/amazon-connect-llms.txt
+- type: SecurityTxt
+  url: well-known/amazon-connect-security.txt
+- type: SecurityTxt
+  url: well-known/amazon-connect-repost-security.txt
+- type: WellKnown
+  url: well-known/amazon-connect-well-known.yml
+- type: Hosts
+  url: hosts/amazon-connect-hosts.yml
+- type: Vendors
+  url: vendors/amazon-connect-vendors.yml
+- type: Packages
+  url: packages/amazon-connect-packages.yml
+- type: GettingStarted
+  url: https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-get-started.html
 - type: RateLimits
   url: rate-limits/amazon-connect-rate-limits.yml
 - type: FinOps
@@ -1216,7 +121,7 @@ common:
 - type: Plans
   url: plans/amazon-connect-plans-pricing.yml
 - type: Website
-  url: https://aws.amazon.com/connect/
+  url: https://aws.amazon.com/products/connect/
 - type: AgenticAccess
   url: agentic-access/amazon-connect-agentic-access.yml
 - type: TrustCenter
@@ -1268,7 +173,7 @@ common:
 - type: Portal
   url: https://aws.amazon.com/
 - type: DeveloperPortal
-  url: https://aws.amazon.com/connect/
+  url: https://docs.aws.amazon.com/connect/
 - type: Documentation
   url: https://docs.aws.amazon.com/connect/latest/adminguide/
 - type: TermsOfService
@@ -1285,7 +190,7 @@ common:
   url: https://github.com/amazon-connect
 - type: Console
   url: https://console.aws.amazon.com/connect/
-- type: Signup
+- type: SignUp
   url: https://portal.aws.amazon.com/billing/signup
 - type: Login
   url: https://signin.aws.amazon.com/
@@ -1304,59 +209,47 @@ common:
 - type: Compliance
   url: https://aws.amazon.com/compliance/
 - type: Pricing
-  url: https://aws.amazon.com/connect/pricing/
+  url: https://aws.amazon.com/products/connect/customer/pricing/
+- type: APIReference
+  url: https://docs.aws.amazon.com/connect/latest/APIReference/
+- type: ReleaseNotes
+  url: https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-release-notes.html
 - type: Features
   data:
   - name: Omnichannel Routing
-    description: Unified routing across voice, chat, email, and tasks through a single platform with skills-based
-      routing and priority queuing.
+    description: Unified routing across voice, chat, email, and tasks through a single platform with skills-based routing and priority queuing.
   - name: AI-Powered Agent Assist
-    description: Amazon Q in Connect provides real-time AI-generated recommendations and answers to help
-      agents resolve customer issues faster.
+    description: Amazon Q in Connect provides real-time AI-generated recommendations and answers to help agents resolve customer issues faster.
   - name: Contact Flows
-    description: Drag-and-drop contact flow designer for building IVR, chatbot, and agent guidance workflows
-      without extensive coding.
+    description: Drag-and-drop contact flow designer for building IVR, chatbot, and agent guidance workflows without extensive coding.
   - name: Conversational Analytics
-    description: Contact Lens provides speech transcription, sentiment analysis, and NLP-powered insights
-      across all customer interactions.
+    description: Contact Lens provides speech transcription, sentiment analysis, and NLP-powered insights across all customer interactions.
   - name: Customer Profiles
-    description: Unified customer profile combining CRM, ITSM, ERP, and contact history data for context-aware
-      agent interactions.
+    description: Unified customer profile combining CRM, ITSM, ERP, and contact history data for context-aware agent interactions.
   - name: Outbound Campaigns
-    description: High-volume multi-channel outbound campaigns with predictive dialer, answering machine
-      detection, and multiple dialing modes.
+    description: High-volume multi-channel outbound campaigns with predictive dialer, answering machine detection, and multiple dialing modes.
   - name: Cases Management
-    description: Structured case tracking for customer issues requiring multiple interactions, follow-up
-      tasks, and cross-team coordination.
+    description: Structured case tracking for customer issues requiring multiple interactions, follow-up tasks, and cross-team coordination.
   - name: Voice and Video Calling
-    description: In-app, web, and video calling with screen share capabilities using 16kHz high-quality
-      audio with packet loss resistance.
+    description: In-app, web, and video calling with screen share capabilities using 16kHz high-quality audio with packet loss resistance.
   - name: Chat and Messaging
-    description: Real-time and asynchronous messaging including SMS, WhatsApp Business, and Apple Messages
-      for Business integration.
+    description: Real-time and asynchronous messaging including SMS, WhatsApp Business, and Apple Messages for Business integration.
   - name: Real-Time and Historical Metrics
-    description: Comprehensive dashboards and reporting for contact center performance optimization and
-      workforce planning.
+    description: Comprehensive dashboards and reporting for contact center performance optimization and workforce planning.
 - type: UseCases
   data:
   - name: Customer Support Contact Center
-    description: Deploy an omnichannel contact center handling voice, chat, email, and messaging with
-      intelligent routing to the right agents.
+    description: Deploy an omnichannel contact center handling voice, chat, email, and messaging with intelligent routing to the right agents.
   - name: AI-Powered Self-Service
-    description: Build conversational AI flows that handle common customer requests in 30+ languages without
-      agent involvement.
+    description: Build conversational AI flows that handle common customer requests in 30+ languages without agent involvement.
   - name: Agent Productivity Improvement
-    description: Reduce average handle time with real-time AI guidance, unified agent workspace, and automated
-      post-contact work.
+    description: Reduce average handle time with real-time AI guidance, unified agent workspace, and automated post-contact work.
   - name: Outbound Customer Engagement
-    description: Run appointment reminders, subscription renewals, payment notifications, and telemarketing
-      campaigns at scale.
+    description: Run appointment reminders, subscription renewals, payment notifications, and telemarketing campaigns at scale.
   - name: Fraud Prevention
-    description: Use Voice ID for real-time caller authentication and fraud risk detection in voice contact
-      center interactions.
+    description: Use Voice ID for real-time caller authentication and fraud risk detection in voice contact center interactions.
   - name: Compliance and Quality Monitoring
-    description: Analyze 100% of customer interactions with Contact Lens for regulatory compliance and
-      quality assurance.
+    description: Analyze 100% of customer interactions with Contact Lens for regulatory compliance and quality assurance.
 - type: SpectralRules
   url: rules/amazon-connect-spectral-rules.yml
 - type: Vocabulary
@@ -1364,34 +257,2223 @@ common:
 - type: Integrations
   data:
   - name: Salesforce CRM
-    description: Pre-built AppFlow connector to sync Salesforce customer data into Amazon Connect Customer
-      Profiles.
+    description: Pre-built AppFlow connector to sync Salesforce customer data into Amazon Connect Customer Profiles.
   - name: ServiceNow
-    description: ITSM integration via AppFlow to bring ServiceNow customer and case data into the Amazon
-      Connect agent workspace.
+    description: ITSM integration via AppFlow to bring ServiceNow customer and case data into the Amazon Connect agent workspace.
   - name: AWS Lambda
-    description: Native integration with AWS Lambda for custom automation within contact flows and agent
-      events.
+    description: Native integration with AWS Lambda for custom automation within contact flows and agent events.
   - name: Amazon Lex
-    description: Built-in integration with Amazon Lex for building conversational AI bots for voice and
-      chat self-service.
+    description: Built-in integration with Amazon Lex for building conversational AI bots for voice and chat self-service.
   - name: Amazon Bedrock
-    description: Foundation for Amazon Q in Connect generative AI features, providing real-time agent
-      recommendations and answers.
+    description: Foundation for Amazon Q in Connect generative AI features, providing real-time agent recommendations and answers.
   - name: Amazon S3
-    description: Storage integration for call recordings, contact transcripts, exported reports, and Contact
-      Lens output data.
+    description: Storage integration for call recordings, contact transcripts, exported reports, and Contact Lens output data.
   - name: Amazon Kinesis
-    description: Real-time streaming of contact trace records (CTRs) and agent events to data lakes and
-      analytics pipelines.
+    description: Real-time streaming of contact trace records (CTRs) and agent events to data lakes and analytics pipelines.
   - name: WhatsApp Business
-    description: Native channel integration to handle customer messaging through WhatsApp Business within
-      the Amazon Connect platform.
+    description: Native channel integration to handle customer messaging through WhatsApp Business within the Amazon Connect platform.
 - type: Integrations
   url: https://aws.amazon.com/marketplace
-maintainer:
-  name: Kin Lane
-  email: kin@apievangelist.com
+- type: UsageTerms
+  url: terms/amazon-connect-terms-of-service.yml
+- type: Attestations
+  url: compliance/amazon-connect-compliance.yml
+- type: Eligibility
+  url: eligibility/amazon-connect-eligibility.yml
+- type: AIPreferences
+  url: ai-preferences/amazon-connect-ai-preferences.yml
+apis:
+- name: Amazon Connect Streams SDK
+  description: Amazon Connect Streams is a browser-based integration API and JavaScript SDK that enables embedding and controlling the Amazon
+    Connect Contact Control Panel (CCP) within your web application or CRM system.
+  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+  humanURL: https://github.com/amazon-connect/amazon-connect-streams
+  baseURL: https://github.com/amazon-connect/amazon-connect-streams
+  tags:
+  - SDK
+  - JavaScript
+  - Browser
+  - Contact Center
+  properties:
+  - type: SDKs
+    url: https://github.com/amazon-connect/amazon-connect-streams
+    title: JavaScript Streams SDK
+  - type: SDKs
+    url: https://www.npmjs.com/package/amazon-connect-streams
+    title: npm Package
+  - type: CodeExamples
+    url: https://github.com/amazon-connect/amazon-connect-snippets
+    title: Code Snippets
+  - type: CodeExamples
+    url: https://github.com/amazon-connect/amazon-connect-chat-ui-examples
+    title: Chat UI Examples
+  - type: SDKs
+    url: https://github.com/amazon-connect/amazon-connect-chatjs
+    title: JavaScript Chat SDK
+  - type: SDKs
+    url: https://github.com/amazon-connect/amazon-connect-chat-ios
+    title: iOS Chat SDK
+  - type: SDKs
+    url: https://github.com/amazon-connect/amazon-connect-chat-android
+    title: Android Chat SDK
+  - type: SDKs
+    url: https://github.com/amazon-connect/AmazonConnectSDK
+    title: Amazon Connect SDK
+  - type: Tutorials
+    url: https://github.com/amazon-connect/amazon-connect-workshops
+    title: Amazon Connect Workshops
+  aid: amazon-connect:amazon-connect-streams-sdk
+- name: Amazon AppIntegrations API
+  description: The Amazon AppIntegrations service enables you to configure and reuse connections to external applications, powering third-party
+    integrations in the Amazon Connect agent workspace.
+  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_AppIntegrations_Service.html
+  baseURL: https://app-integrations.amazonaws.com
+  tags:
+  - Integration
+  - Amazon Web Services
+  - Contact Center
+  tags_raw:
+  - Integrations
+  - AWS
+  - Contact Center
+  properties:
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_AppIntegrations_Service.html
+  - type: APIReference
+    url: https://docs.aws.amazon.com/appintegrations/latest/APIReference/
+  aid: amazon-connect:amazon-appintegrations-api
+- name: Amazon Connect Contact Lens API
+  description: Amazon Connect Contact Lens enables you to analyze conversations between customers and agents using speech transcription, natural
+    language processing, and intelligent search capabilities. It performs sentiment analysis, detects issues, and enables automatic categorization
+    of contacts with both real-time and post-call analytics.
+  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Contact_Lens.html
+  baseURL: https://contact-lens.amazonaws.com
+  tags:
+  - Analytics
+  - Artificial Intelligence
+  - Contact Center
+  - Natural Language Processing
+  tags_raw:
+  - Analytics
+  - AI
+  - Contact Center
+  - NLP
+  properties:
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Contact_Lens.html
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Contact_Lens.html
+  aid: amazon-connect:amazon-connect-contact-lens-api
+- name: Amazon Connect Outbound Campaigns API
+  description: With the outbound campaigns feature of Amazon Connect, you can create high-volume outbound campaigns for appointment reminders,
+    telemarketing, subscription renewals, or debt collection.
+  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Outbound_Campaigns.html
+  baseURL: https://connect-campaigns.amazonaws.com
+  tags:
+  - Outbound
+  - Campaigns
+  - Contact Center
+  properties:
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Outbound_Campaigns.html
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Outbound_Campaigns.html
+  aid: amazon-connect:amazon-connect-outbound-campaigns-api
+- name: Amazon Connect Outbound Campaigns V2 API
+  description: The outbound campaigns V2 API provides an updated interface for creating high-volume outbound campaigns including multi-channel
+    support and availability in all Amazon Connect regions.
+  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Outbound_Campaigns_V2.html
+  baseURL: https://connect-campaigns.amazonaws.com
+  tags:
+  - Outbound
+  - Campaigns
+  - Contact Center
+  properties:
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Outbound_Campaigns_V2.html
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Outbound_Campaigns_V2.html
+  aid: amazon-connect:amazon-connect-outbound-campaigns-v2-api
+- name: Amazon Connect Cases API
+  description: With Amazon Connect Cases, agents can track and manage customer issues that require multiple interactions, follow-up tasks, and
+    teams in your contact center. A case represents a customer issue including the steps and interactions taken to resolve it.
+  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Cases.html
+  baseURL: https://cases.amazonaws.com
+  tags:
+  - Cases
+  - Case Management
+  - Contact Center
+  properties:
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Cases.html
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Cases.html
+  aid: amazon-connect:amazon-connect-cases-api-2
+- name: Amazon Connect Participant Service API
+  description: The Amazon Connect Participant Service enables managing chat participants including agents, customers, and managers. Use it to
+    send messages and events, manage connection state, share attachments, and retrieve chat transcripts within a chat contact.
+  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Participant_Service.html
+  baseURL: https://participant.connect.amazonaws.com
+  tags:
+  - Chat
+  - Participants
+  - Contact Center
+  properties:
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Participant_Service.html
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Participant_Service.html
+  aid: amazon-connect:amazon-connect-participant-service-api
+- name: Amazon Connect Customer Profiles API
+  description: Amazon Connect Customer Profiles provides a unified customer profile for your contact center with pre-built connectors powered
+    by AppFlow that make it easy to combine customer information from third-party applications such as Salesforce (CRM), ServiceNow (ITSM), and
+    ERP systems with contact history from Amazon Connect.
+  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Customer_Profiles.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Customer Profiles
+  - CRM
+  - Contact Center
+  properties:
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Customer_Profiles.html
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Customer_Profiles.html
+  aid: amazon-connect:amazon-connect-customer-profiles-api
+- name: Amazon Q Connect API
+  description: Amazon Q in Connect is a generative AI customer service assistant built on Amazon Bedrock. It provides real-time recommendations
+    to help contact center agents resolve customer issues quickly and accurately by detecting customer intent and providing immediate generative
+    responses, suggested actions, and links to relevant documents.
+  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Q_Connect.html
+  baseURL: https://wisdom.amazonaws.com
+  tags:
+  - Artificial Intelligence
+  - Generative AI
+  - Agent Assist
+  - Contact Center
+  tags_raw:
+  - AI
+  - Generative AI
+  - Agent Assist
+  - Contact Center
+  properties:
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Q_Connect.html
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Q_Connect.html
+  aid: amazon-connect:amazon-q-connect-api
+- name: Amazon Voice ID API
+  description: Amazon Connect Voice ID provides real-time caller authentication and fraud risk detection to make voice interactions in contact
+    centers more secure and efficient. Note - Voice ID end of support is scheduled for May 20, 2026.
+  image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Voice_ID.html
+  baseURL: https://voiceid.amazonaws.com
+  tags:
+  - Voice
+  - Authentication
+  - Fraud Prevention
+  - Contact Center
+  tags_raw:
+  - Voice
+  - Authentication
+  - Fraud Detection
+  - Contact Center
+  properties:
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Voice_ID.html
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Voice_ID.html
+  aid: amazon-connect:amazon-voice-id-api
+- aid: amazon-connect:amazon-connect-agent-statuses-api
+  name: Amazon Connect Agent Statuses API
+  description: Operations for managing agent status configurations
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  baseURL: https://connect.amazonaws.com
+  tags:
+  - Agent Statuses
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-agent-statuses-api-openapi.yml
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  - type: JSONSchema
+    url: json-schema/amazon-connect-instance-schema.json
+  - type: JSONLD
+    url: json-ld/amazon-connect-context.jsonld
+  - type: Pricing
+    url: https://aws.amazon.com/connect/pricing/
+  - type: GettingStarted
+    url: https://aws.amazon.com/connect/getting-started/
+  - type: FAQ
+    url: https://aws.amazon.com/connect/faqs/
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/
+  - type: CLI
+    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
+  - type: Security
+    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
+- aid: amazon-connect:amazon-connect-authentication-api
+  name: Amazon Connect Authentication API
+  description: Operations for authentication and federation
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  baseURL: https://connect.amazonaws.com
+  tags:
+  - Authentication
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-authentication-api-openapi.yml
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  - type: JSONSchema
+    url: json-schema/amazon-connect-instance-schema.json
+  - type: JSONLD
+    url: json-ld/amazon-connect-context.jsonld
+  - type: Pricing
+    url: https://aws.amazon.com/connect/pricing/
+  - type: GettingStarted
+    url: https://aws.amazon.com/connect/getting-started/
+  - type: FAQ
+    url: https://aws.amazon.com/connect/faqs/
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/
+  - type: CLI
+    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
+  - type: Security
+    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
+- aid: amazon-connect:amazon-connect-contact-flows-api
+  name: Amazon Connect Contact Flows API
+  description: Operations for managing contact flows
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  baseURL: https://connect.amazonaws.com
+  tags:
+  - Contact Flows
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-contact-flows-api-openapi.yml
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  - type: JSONSchema
+    url: json-schema/amazon-connect-instance-schema.json
+  - type: JSONLD
+    url: json-ld/amazon-connect-context.jsonld
+  - type: Pricing
+    url: https://aws.amazon.com/connect/pricing/
+  - type: GettingStarted
+    url: https://aws.amazon.com/connect/getting-started/
+  - type: FAQ
+    url: https://aws.amazon.com/connect/faqs/
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/
+  - type: CLI
+    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
+  - type: Security
+    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
+  - type: JSONSchema
+    url: json-schema/contact-flow-schema.json
+- aid: amazon-connect:amazon-connect-contacts-api
+  name: Amazon Connect Contacts API
+  description: Operations for managing contacts and contact interactions
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  baseURL: https://connect.amazonaws.com
+  tags:
+  - Contacts
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-contacts-api-openapi.yml
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  - type: JSONSchema
+    url: json-schema/amazon-connect-instance-schema.json
+  - type: JSONLD
+    url: json-ld/amazon-connect-context.jsonld
+  - type: Pricing
+    url: https://aws.amazon.com/connect/pricing/
+  - type: GettingStarted
+    url: https://aws.amazon.com/connect/getting-started/
+  - type: FAQ
+    url: https://aws.amazon.com/connect/faqs/
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/
+  - type: CLI
+    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
+  - type: Security
+    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
+  - type: JSONSchema
+    url: json-schema/contact-schema.json
+- aid: amazon-connect:amazon-connect-hours-of-operations-api
+  name: Amazon Connect Hours of Operations API
+  description: Operations for managing hours of operation configurations
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  baseURL: https://connect.amazonaws.com
+  tags:
+  - Hours of Operations
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-hours-of-operations-api-openapi.yml
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  - type: JSONSchema
+    url: json-schema/amazon-connect-instance-schema.json
+  - type: JSONLD
+    url: json-ld/amazon-connect-context.jsonld
+  - type: Pricing
+    url: https://aws.amazon.com/connect/pricing/
+  - type: GettingStarted
+    url: https://aws.amazon.com/connect/getting-started/
+  - type: FAQ
+    url: https://aws.amazon.com/connect/faqs/
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/
+  - type: CLI
+    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
+  - type: Security
+    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
+- aid: amazon-connect:amazon-connect-instances-api
+  name: Amazon Connect Instances API
+  description: Operations for managing Amazon Connect instances
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  baseURL: https://connect.amazonaws.com
+  tags:
+  - Instances
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-instances-api-openapi.yml
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  - type: JSONSchema
+    url: json-schema/amazon-connect-instance-schema.json
+  - type: JSONLD
+    url: json-ld/amazon-connect-context.jsonld
+  - type: Pricing
+    url: https://aws.amazon.com/connect/pricing/
+  - type: GettingStarted
+    url: https://aws.amazon.com/connect/getting-started/
+  - type: FAQ
+    url: https://aws.amazon.com/connect/faqs/
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/
+  - type: CLI
+    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
+  - type: Security
+    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
+  - type: JSONSchema
+    url: json-schema/instance-schema.json
+- aid: amazon-connect:amazon-connect-metrics-api
+  name: Amazon Connect Metrics API
+  description: Operations for retrieving real-time and historical metrics
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  baseURL: https://connect.amazonaws.com
+  tags:
+  - Metrics
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-metrics-api-openapi.yml
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  - type: JSONSchema
+    url: json-schema/amazon-connect-instance-schema.json
+  - type: JSONLD
+    url: json-ld/amazon-connect-context.jsonld
+  - type: Pricing
+    url: https://aws.amazon.com/connect/pricing/
+  - type: GettingStarted
+    url: https://aws.amazon.com/connect/getting-started/
+  - type: FAQ
+    url: https://aws.amazon.com/connect/faqs/
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/
+  - type: CLI
+    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
+  - type: Security
+    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
+- aid: amazon-connect:amazon-connect-queues-api
+  name: Amazon Connect Queues API
+  description: Operations for managing queues
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  baseURL: https://connect.amazonaws.com
+  tags:
+  - Queues
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-queues-api-openapi.yml
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  - type: JSONSchema
+    url: json-schema/amazon-connect-instance-schema.json
+  - type: JSONLD
+    url: json-ld/amazon-connect-context.jsonld
+  - type: Pricing
+    url: https://aws.amazon.com/connect/pricing/
+  - type: GettingStarted
+    url: https://aws.amazon.com/connect/getting-started/
+  - type: FAQ
+    url: https://aws.amazon.com/connect/faqs/
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/
+  - type: CLI
+    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
+  - type: Security
+    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
+  - type: JSONSchema
+    url: json-schema/queue-schema.json
+- aid: amazon-connect:amazon-connect-routing-profiles-api
+  name: Amazon Connect Routing Profiles API
+  description: Operations for managing routing profiles
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  baseURL: https://connect.amazonaws.com
+  tags:
+  - Routing Profiles
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-routing-profiles-api-openapi.yml
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  - type: JSONSchema
+    url: json-schema/amazon-connect-instance-schema.json
+  - type: JSONLD
+    url: json-ld/amazon-connect-context.jsonld
+  - type: Pricing
+    url: https://aws.amazon.com/connect/pricing/
+  - type: GettingStarted
+    url: https://aws.amazon.com/connect/getting-started/
+  - type: FAQ
+    url: https://aws.amazon.com/connect/faqs/
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/
+  - type: CLI
+    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
+  - type: Security
+    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
+  - type: JSONSchema
+    url: json-schema/routing-profile-schema.json
+- aid: amazon-connect:amazon-connect-security-profiles-api
+  name: Amazon Connect Security Profiles API
+  description: Operations for managing security profiles
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  baseURL: https://connect.amazonaws.com
+  tags:
+  - Security Profiles
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-security-profiles-api-openapi.yml
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  - type: JSONSchema
+    url: json-schema/amazon-connect-instance-schema.json
+  - type: JSONLD
+    url: json-ld/amazon-connect-context.jsonld
+  - type: Pricing
+    url: https://aws.amazon.com/connect/pricing/
+  - type: GettingStarted
+    url: https://aws.amazon.com/connect/getting-started/
+  - type: FAQ
+    url: https://aws.amazon.com/connect/faqs/
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/
+  - type: CLI
+    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
+  - type: Security
+    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
+- aid: amazon-connect:amazon-connect-tags-api
+  name: Amazon Connect Tags API
+  description: Operations for tagging Amazon Connect resources
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  baseURL: https://connect.amazonaws.com
+  tags:
+  - Tags
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-tags-api-openapi.yml
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  - type: JSONSchema
+    url: json-schema/amazon-connect-instance-schema.json
+  - type: JSONLD
+    url: json-ld/amazon-connect-context.jsonld
+  - type: Pricing
+    url: https://aws.amazon.com/connect/pricing/
+  - type: GettingStarted
+    url: https://aws.amazon.com/connect/getting-started/
+  - type: FAQ
+    url: https://aws.amazon.com/connect/faqs/
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/
+  - type: CLI
+    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
+  - type: Security
+    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
+- aid: amazon-connect:amazon-connect-users-api
+  name: Amazon Connect Users API
+  description: Operations for managing Amazon Connect users and agents
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  baseURL: https://connect.amazonaws.com
+  tags:
+  - User
+  tags_raw:
+  - Users
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-users-api-openapi.yml
+  - type: Documentation
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Service.html
+  - type: JSONSchema
+    url: json-schema/amazon-connect-instance-schema.json
+  - type: JSONLD
+    url: json-ld/amazon-connect-context.jsonld
+  - type: Pricing
+    url: https://aws.amazon.com/connect/pricing/
+  - type: GettingStarted
+    url: https://aws.amazon.com/connect/getting-started/
+  - type: FAQ
+    url: https://aws.amazon.com/connect/faqs/
+  - type: APIReference
+    url: https://docs.aws.amazon.com/connect/latest/APIReference/
+  - type: CLI
+    url: https://docs.aws.amazon.com/cli/latest/reference/connect/
+  - type: Security
+    url: https://docs.aws.amazon.com/connect/latest/adminguide/security.html
+  - type: JSONSchema
+    url: json-schema/user-schema.json
+- aid: amazon-connect:amazon-connect-agent-status-api
+  name: Amazon Connect Connect Agent Status API
+  description: The Connect Agent Status API from Amazon Connect — 2 operation(s) for connect agent status.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Agent Status
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-agent-status-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-agent-status-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-agent-status-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-agent-status-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-agent-status-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-agent-status-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-agent-status-response-schema.json
+- aid: amazon-connect:amazon-connect-alias-api
+  name: Amazon Connect Connect Alias API
+  description: The Connect Alias API from Amazon Connect — 4 operation(s) for connect alias.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Alias
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-alias-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-contact-flow-module-alias-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-contact-flow-alias-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-contact-flow-module-alias-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-contact-flow-alias-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-contact-flow-module-alias-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-contact-flow-module-alias-request-schema.json
+- aid: amazon-connect:amazon-connect-association-api
+  name: Amazon Connect Connect Association API
+  description: The Connect Association API from Amazon Connect — 1 operation(s) for connect association.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Association
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-association-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-batch-disassociate-analytics-data-set-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-batch-associate-analytics-data-set-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-associate-analytics-data-set-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-disassociate-analytics-data-set-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-analytics-data-associations-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-batch-associate-analytics-data-set-response-schema.json
+- aid: amazon-connect:amazon-connect-attached-files-api
+  name: Amazon Connect Connect Attached Files API
+  description: The Connect Attached Files API from Amazon Connect — 2 operation(s) for connect attached files.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Attached Files
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-attached-files-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-start-attached-file-upload-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-attached-file-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-attached-file-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-start-attached-file-upload-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-batch-get-attached-file-metadata-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-complete-attached-file-upload-request-schema.json
+- aid: amazon-connect:amazon-connect-attached-files-configurations-api
+  name: Amazon Connect Connect Attached Files Configurations API
+  description: The Connect Attached Files Configurations API from Amazon Connect — 2 operation(s) for connect attached files configurations.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Attached Files Configurations
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-attached-files-configurations-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-attached-files-configuration-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-attached-files-configuration-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-attached-files-configurations-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-attached-files-configuration-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-attached-files-configurations-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-attached-files-configuration-response-schema.json
+- aid: amazon-connect:amazon-connect-attributes-api
+  name: Amazon Connect Connect Attributes API
+  description: The Connect Attributes API from Amazon Connect — 3 operation(s) for connect attributes.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Attributes
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-attributes-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-instance-attribute-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-data-table-attribute-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-data-table-attribute-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-data-table-attributes-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-instance-attribute-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-instance-attributes-request-schema.json
+- aid: amazon-connect:amazon-connect-contact-evaluations-api
+  name: Amazon Connect Connect Contact Evaluations API
+  description: The Connect Contact Evaluations API from Amazon Connect — 2 operation(s) for connect contact evaluations.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Contact Evaluations
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-contact-evaluations-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-start-contact-evaluation-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-contact-evaluation-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-contact-evaluations-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-contact-evaluations-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-contact-evaluation-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-contact-evaluation-request-schema.json
+- aid: amazon-connect:amazon-connect-contact-flow-modules-api
+  name: Amazon Connect Connect Contact Flow Modules API
+  description: The Connect Contact Flow Modules API from Amazon Connect — 2 operation(s) for connect contact flow modules.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Contact Flow Modules
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-contact-flow-modules-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-contact-flow-module-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-contact-flow-module-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-contact-flow-module-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-contact-flow-module-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-contact-flow-module-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-contact-flow-module-response-schema.json
+- aid: amazon-connect:amazon-connect-content-api
+  name: Amazon Connect Connect Content API
+  description: The Connect Content API from Amazon Connect — 3 operation(s) for connect content.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Content
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-content-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-metric-content-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-contact-flow-module-content-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-contact-flow-content-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-contact-flow-content-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-contact-flow-module-content-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-metric-content-response-schema.json
+- aid: amazon-connect:amazon-connect-data-tables-api
+  name: Amazon Connect Connect Data Tables API
+  description: The Connect Data Tables API from Amazon Connect — 2 operation(s) for connect data tables.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Data Tables
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-data-tables-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-data-table-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-data-table-metadata-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-data-tables-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-data-tables-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-data-table-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-data-table-response-schema.json
+- aid: amazon-connect:amazon-connect-email-addresses-api
+  name: Amazon Connect Connect Email Addresses API
+  description: The Connect Email Addresses API from Amazon Connect — 3 operation(s) for connect email addresses.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Email Addresses
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-email-addresses-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-email-address-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-email-address-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-email-address-metadata-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-queue-email-addresses-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-queue-email-addresses-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-email-address-request-schema.json
+- aid: amazon-connect:amazon-connect-evaluation-forms-api
+  name: Amazon Connect Connect Evaluation Forms API
+  description: The Connect Evaluation Forms API from Amazon Connect — 2 operation(s) for connect evaluation forms.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Evaluation Forms
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-evaluation-forms-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-evaluation-form-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-evaluation-form-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-evaluation-forms-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-evaluation-form-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-evaluation-form-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-evaluation-form-response-schema.json
+- aid: amazon-connect:amazon-connect-extraction-definitions-api
+  name: Amazon Connect Connect Extraction Definitions API
+  description: The Connect Extraction Definitions API from Amazon Connect — 2 operation(s) for connect extraction definitions.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Extraction Definitions
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-extraction-definitions-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-extraction-definition-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-extraction-definition-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-extraction-definitions-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-extraction-definitions-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-extraction-definition-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-extraction-definition-request-schema.json
+- aid: amazon-connect:amazon-connect-flow-associations-api
+  name: Amazon Connect Connect Flow Associations API
+  description: The Connect Flow Associations API from Amazon Connect — 2 operation(s) for connect flow associations.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Flow Associations
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-flow-associations-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-associate-flow-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-disassociate-flow-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-flow-association-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-flow-association-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-associate-flow-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-disassociate-flow-response-schema.json
+- aid: amazon-connect:amazon-connect-integration-associations-api
+  name: Amazon Connect Connect Integration Associations API
+  description: The Connect Integration Associations API from Amazon Connect — 2 operation(s) for connect integration associations.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Integration Associations
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-integration-associations-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-integration-association-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-integration-associations-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-integration-association-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-integration-associations-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-integration-association-response-schema.json
+- aid: amazon-connect:amazon-connect-media-api
+  name: Amazon Connect Connect Media API
+  description: The Connect Media API from Amazon Connect — 1 operation(s) for connect media.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Media
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-media-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-import-workspace-media-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-workspace-media-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-workspace-media-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-workspace-media-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-workspace-media-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-import-workspace-media-response-schema.json
+- aid: amazon-connect:amazon-connect-metadata-api
+  name: Amazon Connect Connect Metadata API
+  description: The Connect Metadata API from Amazon Connect — 6 operation(s) for connect metadata.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Metadata
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-metadata-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-metric-metadata-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-contact-flow-module-metadata-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-contact-flow-metadata-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-phone-number-metadata-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-workspace-metadata-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-view-metadata-request-schema.json
+- aid: amazon-connect:amazon-connect-name-api
+  name: Amazon Connect Connect Name API
+  description: The Connect Name API from Amazon Connect — 5 operation(s) for connect name.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Name
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-name-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-routing-profile-name-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-quick-connect-name-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-queue-name-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-user-hierarchy-group-name-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-contact-flow-name-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-campaign-name-request-schema.json
+- aid: amazon-connect:amazon-connect-notifications-api
+  name: Amazon Connect Connect Notifications API
+  description: The Connect Notifications API from Amazon Connect — 4 operation(s) for connect notifications.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Notifications
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-notifications-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-notification-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-user-notification-status-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-user-notifications-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-notification-content-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-notifications-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-notification-request-schema.json
+- aid: amazon-connect:amazon-connect-operations-api
+  name: Amazon Connect Connect Operations API
+  description: The Connect Operations API from Amazon Connect — 133 operation(s) for connect operations.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Operations
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-operations-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-phone-numbers-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-vocabulary-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-authentication-profile-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-batch-update-case-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-user-config-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-profile-recommendations-request-schema.json
+- aid: amazon-connect:amazon-connect-overrides-api
+  name: Amazon Connect Connect Overrides API
+  description: The Connect Overrides API from Amazon Connect — 2 operation(s) for connect overrides.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Overrides
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-overrides-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-hours-of-operation-override-request-schema.json
+- aid: amazon-connect:amazon-connect-pages-api
+  name: Amazon Connect Connect Pages API
+  description: The Connect Pages API from Amazon Connect — 2 operation(s) for connect pages.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Pages
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-pages-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-workspace-page-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-workspace-page-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-workspace-pages-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-workspace-page-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-workspace-pages-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-workspace-page-response-schema.json
+- aid: amazon-connect:amazon-connect-phone-number-api
+  name: Amazon Connect Connect Phone Number API
+  description: The Connect Phone Number API from Amazon Connect — 5 operation(s) for connect phone number.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Phone Number
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-phone-number-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-phone-numbers-v2-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-search-available-phone-numbers-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-claim-phone-number-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-import-phone-number-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-phone-number-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-release-phone-number-request-schema.json
+- aid: amazon-connect:amazon-connect-predefined-attributes-api
+  name: Amazon Connect Connect Predefined Attributes API
+  description: The Connect Predefined Attributes API from Amazon Connect — 2 operation(s) for connect predefined attributes.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Predefined Attributes
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-predefined-attributes-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-predefined-attribute-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-predefined-attribute-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-predefined-attributes-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-predefined-attributes-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-predefined-attribute-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-predefined-attribute-request-schema.json
+- aid: amazon-connect:amazon-connect-prompts-api
+  name: Amazon Connect Connect Prompts API
+  description: The Connect Prompts API from Amazon Connect — 2 operation(s) for connect prompts.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Prompts
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-prompts-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-prompt-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-prompt-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-prompt-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-prompt-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-prompt-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-prompt-response-schema.json
+- aid: amazon-connect:amazon-connect-quick-connects-api
+  name: Amazon Connect Connect Quick Connects API
+  description: The Connect Quick Connects API from Amazon Connect — 3 operation(s) for connect quick connects.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Quick Connects
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-quick-connects-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-quick-connects-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-quick-connect-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-queue-quick-connects-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-queue-quick-connects-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-quick-connect-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-quick-connect-request-schema.json
+- aid: amazon-connect:amazon-connect-rules-api
+  name: Amazon Connect Connect Rules API
+  description: The Connect Rules API from Amazon Connect — 2 operation(s) for connect rules.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Rules
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-rules-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-rule-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-rules-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-rule-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-rules-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-rule-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-rule-request-schema.json
+- aid: amazon-connect:amazon-connect-storage-config-api
+  name: Amazon Connect Connect Storage Config API
+  description: The Connect Storage Config API from Amazon Connect — 2 operation(s) for connect storage config.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Storage Config
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-storage-config-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-associate-instance-storage-config-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-instance-storage-config-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-disassociate-instance-storage-config-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-instance-storage-configs-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-instance-storage-config-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-instance-storage-configs-response-schema.json
+- aid: amazon-connect:amazon-connect-task-api
+  name: Amazon Connect Connect Task API
+  description: The Connect Task API from Amazon Connect — 2 operation(s) for connect task.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Task
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-task-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-task-template-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-task-template-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-task-template-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-task-template-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-task-templates-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-task-template-request-schema.json
+- aid: amazon-connect:amazon-connect-test-cases-api
+  name: Amazon Connect Connect Test Cases API
+  description: The Connect Test Cases API from Amazon Connect — 2 operation(s) for connect test cases.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Test Cases
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-test-cases-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-test-case-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-test-case-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-test-case-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-test-case-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-test-case-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-test-case-response-schema.json
+- aid: amazon-connect:amazon-connect-traffic-distribution-group-api
+  name: Amazon Connect Connect Traffic Distribution Group API
+  description: The Connect Traffic Distribution Group API from Amazon Connect — 2 operation(s) for connect traffic distribution group.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Traffic Distribution Group
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-traffic-distribution-group-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-traffic-distribution-group-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-traffic-distribution-groups-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-traffic-distribution-group-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-traffic-distribution-groups-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-traffic-distribution-group-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-traffic-distribution-group-request-schema.json
+- aid: amazon-connect:amazon-connect-use-cases-api
+  name: Amazon Connect Connect Use Cases API
+  description: The Connect Use Cases API from Amazon Connect — 2 operation(s) for connect use cases.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Use Cases
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-use-cases-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-use-case-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-use-cases-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-use-case-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-use-cases-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-use-case-response-schema.json
+- aid: amazon-connect:amazon-connect-user-hierarchy-groups-api
+  name: Amazon Connect Connect User Hierarchy Groups API
+  description: The Connect User Hierarchy Groups API from Amazon Connect — 2 operation(s) for connect user hierarchy groups.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect User Hierarchy Groups
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-user-hierarchy-groups-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-user-hierarchy-group-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-user-hierarchy-group-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-user-hierarchy-group-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-user-hierarchy-group-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-user-hierarchy-group-response-schema.json
+- aid: amazon-connect:amazon-connect-values-api
+  name: Amazon Connect Connect Values API
+  description: The Connect Values API from Amazon Connect — 8 operation(s) for connect values.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Values
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-values-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-data-table-primary-values-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-data-table-primary-values-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-evaluate-data-table-values-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-data-table-values-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-batch-create-data-table-value-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-object-type-attribute-values-request-schema.json
+- aid: amazon-connect:amazon-connect-version-api
+  name: Amazon Connect Connect Version API
+  description: The Connect Version API from Amazon Connect — 4 operation(s) for connect version.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Version
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-version-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-contact-flow-version-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-view-versions-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-evaluation-form-versions-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-contact-flow-module-versions-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-contact-flow-versions-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-contact-flow-module-version-request-schema.json
+- aid: amazon-connect:amazon-connect-views-api
+  name: Amazon Connect Connect Views API
+  description: The Connect Views API from Amazon Connect — 2 operation(s) for connect views.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Views
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-views-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-view-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-views-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-view-content-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-views-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-view-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-view-request-schema.json
+- aid: amazon-connect:amazon-connect-workspaces-api
+  name: Amazon Connect Connect Workspaces API
+  description: The Connect Workspaces API from Amazon Connect — 2 operation(s) for connect workspaces.
+  humanURL: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+  baseURL: https://connect.{region}.amazonaws.com
+  tags:
+  - Connect Workspaces
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-workspaces-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-workspace-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-workspaces-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-workspaces-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-workspace-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-workspace-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-workspace-response-schema.json
+- aid: amazon-connect:amazon-connect-applications-api
+  name: Amazon Connect Connect Applications API
+  description: The Connect Applications API from Amazon Connect — 2 operation(s) for connect applications.
+  humanURL: https://docs.aws.amazon.com/appintegrations/latest/APIReference/Welcome.html
+  baseURL: https://app-integrations.{region}.amazonaws.com
+  tags:
+  - Connect Applications
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-applications-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-application-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-application-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-application-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-application-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-applications-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-applications-response-schema.json
+- aid: amazon-connect:amazon-connect-calculated-attributes-api
+  name: Amazon Connect Connect Calculated Attributes API
+  description: The Connect Calculated Attributes API from Amazon Connect — 4 operation(s) for connect calculated attributes.
+  humanURL: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/Welcome.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Connect Calculated Attributes
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-calculated-attributes-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-calculated-attribute-definition-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-calculated-attribute-definition-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-calculated-attribute-definition-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-calculated-attribute-definition-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-calculated-attribute-for-profile-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-calculated-attribute-definition-request-schema.json
+- aid: amazon-connect:amazon-connect-campaigns-api
+  name: Amazon Connect Connect Campaigns API
+  description: The Connect Campaigns API from Amazon Connect — 4 operation(s) for connect campaigns.
+  humanURL: https://docs.aws.amazon.com/connect-outbound/latest/APIReference/Welcome.html
+  baseURL: https://connect-campaigns.{region}.amazonaws.com
+  tags:
+  - Connect Campaigns
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-campaigns-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-connect-campaigns-create-campaign-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-campaign-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-campaign-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-connect-campaigns-describe-campaign-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-campaign-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-campaign-request-schema.json
+- aid: amazon-connect:amazon-connect-case-rules-api
+  name: Amazon Connect Connect Case Rules API
+  description: The Connect Case Rules API from Amazon Connect — 2 operation(s) for connect case rules.
+  humanURL: https://docs.aws.amazon.com/cases/latest/APIReference/Welcome.html
+  baseURL: https://cases.{region}.amazonaws.com
+  tags:
+  - Connect Case Rules
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-case-rules-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-case-rule-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-case-rule-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-case-rule-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-case-rule-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-case-rule-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-case-rule-response-schema.json
+- aid: amazon-connect:amazon-connect-cases-api
+  name: Amazon Connect Connect Cases API
+  description: The Connect Cases API from Amazon Connect — 2 operation(s) for connect cases.
+  humanURL: https://docs.aws.amazon.com/cases/latest/APIReference/Welcome.html
+  baseURL: https://cases.{region}.amazonaws.com
+  tags:
+  - Connect Cases
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-cases-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-case-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-case-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-case-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-case-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-case-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-case-request-schema.json
+- aid: amazon-connect:amazon-connect-communication-limits-api
+  name: Amazon Connect Connect Communication Limits API
+  description: The Connect Communication Limits API from Amazon Connect — 2 operation(s) for connect communication limits.
+  humanURL: https://docs.aws.amazon.com/connect-outbound/latest/APIReference/Welcome.html
+  baseURL: https://connect-campaigns.{region}.amazonaws.com
+  tags:
+  - Connect Communication Limits
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-communication-limits-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-put-instance-communication-limits-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-campaign-communication-limits-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-instance-communication-limits-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-campaign-communication-limits-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-instance-communication-limits-request-schema.json
+- aid: amazon-connect:amazon-connect-config-api
+  name: Amazon Connect Connect Config API
+  description: The Connect Config API from Amazon Connect — 2 operation(s) for connect config.
+  humanURL: https://docs.aws.amazon.com/connect-outbound/latest/APIReference/Welcome.html
+  baseURL: https://connect-campaigns.{region}.amazonaws.com
+  tags:
+  - Connect Config
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-config-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-connect-campaigns-delete-connect-instance-config-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-connect-instance-config-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-connect-instance-config-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-connect-instance-config-response-schema.json
+- aid: amazon-connect:amazon-connect-dataintegrations-api
+  name: Amazon Connect Connect Dataintegrations API
+  description: The Connect Dataintegrations API from Amazon Connect — 3 operation(s) for connect dataintegrations.
+  humanURL: https://docs.aws.amazon.com/appintegrations/latest/APIReference/Welcome.html
+  baseURL: https://app-integrations.{region}.amazonaws.com
+  tags:
+  - Connect Dataintegrations
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-dataintegrations-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-data-integration-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-data-integration-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-data-integration-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-data-integrations-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-data-integrations-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-data-integration-request-schema.json
+- aid: amazon-connect:amazon-connect-domain-api
+  name: Amazon Connect Connect Domain API
+  description: The Connect Domain API from Amazon Connect — 5 operation(s) for connect domain.
+  humanURL: https://docs.aws.amazon.com/voiceid/latest/APIReference/Welcome.html
+  baseURL: https://voiceid.{region}.amazonaws.com
+  tags:
+  - Connect Domain
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-domain-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-voiceid-create-domain-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-voiceid-list-domains-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-voiceid-list-domains-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-voiceid-update-domain-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-domain-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-voiceid-delete-domain-request-schema.json
+- aid: amazon-connect:amazon-connect-domain-object-types-api
+  name: Amazon Connect Connect Domain Object Types API
+  description: The Connect Domain Object Types API from Amazon Connect — 2 operation(s) for connect domain object types.
+  humanURL: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/Welcome.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Connect Domain Object Types
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-domain-object-types-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-domain-object-type-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-put-domain-object-type-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-put-domain-object-type-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-domain-object-types-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-domain-object-types-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-domain-object-type-request-schema.json
+- aid: amazon-connect:amazon-connect-domains-api
+  name: Amazon Connect Connect Domains API
+  description: The Connect Domains API from Amazon Connect — 3 operation(s) for connect domains.
+  humanURL: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/Welcome.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Connect Domains
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-domains-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-profile-get-domain-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-profile-create-domain-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-domain-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-domain-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-profile-create-domain-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-domain-response-schema.json
+- aid: amazon-connect:amazon-connect-event-streams-api
+  name: Amazon Connect Connect Event Streams API
+  description: The Connect Event Streams API from Amazon Connect — 2 operation(s) for connect event streams.
+  humanURL: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/Welcome.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Connect Event Streams
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-event-streams-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-event-stream-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-event-stream-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-event-streams-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-event-stream-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-event-streams-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-event-stream-request-schema.json
+- aid: amazon-connect:amazon-connect-event-triggers-api
+  name: Amazon Connect Connect Event Triggers API
+  description: The Connect Event Triggers API from Amazon Connect — 2 operation(s) for connect event triggers.
+  humanURL: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/Welcome.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Connect Event Triggers
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-event-triggers-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-event-trigger-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-event-trigger-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-event-trigger-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-event-trigger-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-event-trigger-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-event-triggers-request-schema.json
+- aid: amazon-connect:amazon-connect-eventintegrations-api
+  name: Amazon Connect Connect Eventintegrations API
+  description: The Connect Eventintegrations API from Amazon Connect — 2 operation(s) for connect eventintegrations.
+  humanURL: https://docs.aws.amazon.com/appintegrations/latest/APIReference/Welcome.html
+  baseURL: https://app-integrations.{region}.amazonaws.com
+  tags:
+  - Connect Eventintegrations
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-eventintegrations-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-event-integration-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-event-integration-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-event-integrations-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-event-integrations-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-event-integration-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-event-integration-response-schema.json
+- aid: amazon-connect:amazon-connect-fields-api
+  name: Amazon Connect Connect Fields API
+  description: The Connect Fields API from Amazon Connect — 2 operation(s) for connect fields.
+  humanURL: https://docs.aws.amazon.com/cases/latest/APIReference/Welcome.html
+  baseURL: https://cases.{region}.amazonaws.com
+  tags:
+  - Connect Fields
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-fields-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-field-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-field-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-field-response-schema.json
+- aid: amazon-connect:amazon-connect-fraudster-api
+  name: Amazon Connect Connect Fraudster API
+  description: The Connect Fraudster API from Amazon Connect — 5 operation(s) for connect fraudster.
+  humanURL: https://docs.aws.amazon.com/voiceid/latest/APIReference/Welcome.html
+  baseURL: https://voiceid.{region}.amazonaws.com
+  tags:
+  - Connect Fraudster
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-fraudster-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-fraudsters-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-fraudsters-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-disassociate-fraudster-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-associate-fraudster-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-fraudster-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-fraudster-request-schema.json
+- aid: amazon-connect:amazon-connect-fraudster-registration-job-api
+  name: Amazon Connect Connect Fraudster Registration Job API
+  description: The Connect Fraudster Registration Job API from Amazon Connect — 3 operation(s) for connect fraudster registration job.
+  humanURL: https://docs.aws.amazon.com/voiceid/latest/APIReference/Welcome.html
+  baseURL: https://voiceid.{region}.amazonaws.com
+  tags:
+  - Connect Fraudster Registration Job
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-fraudster-registration-job-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-start-fraudster-registration-job-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-fraudster-registration-jobs-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-fraudster-registration-jobs-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-fraudster-registration-job-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-fraudster-registration-job-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-start-fraudster-registration-job-response-schema.json
+- aid: amazon-connect:amazon-connect-identity-resolution-jobs-api
+  name: Amazon Connect Connect Identity Resolution Jobs API
+  description: The Connect Identity Resolution Jobs API from Amazon Connect — 3 operation(s) for connect identity resolution jobs.
+  humanURL: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/Welcome.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Connect Identity Resolution Jobs
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-identity-resolution-jobs-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-identity-resolution-job-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-auto-merging-preview-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-auto-merging-preview-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-identity-resolution-jobs-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-identity-resolution-jobs-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-identity-resolution-job-request-schema.json
+- aid: amazon-connect:amazon-connect-integrations-api
+  name: Amazon Connect Connect Integrations API
+  description: The Connect Integrations API from Amazon Connect — 5 operation(s) for connect integrations.
+  humanURL: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/Welcome.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Connect Integrations
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-integrations-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-integration-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-put-integration-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-put-integration-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-account-integrations-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-integrations-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-account-integrations-response-schema.json
+- aid: amazon-connect:amazon-connect-layouts-api
+  name: Amazon Connect Connect Layouts API
+  description: The Connect Layouts API from Amazon Connect — 4 operation(s) for connect layouts.
+  humanURL: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/Welcome.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Connect Layouts
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-layouts-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-domain-layout-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-domain-layout-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-domain-layout-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-domain-layout-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-layout-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-domain-layout-request-schema.json
+- aid: amazon-connect:amazon-connect-object-types-api
+  name: Amazon Connect Connect Object Types API
+  description: The Connect Object Types API from Amazon Connect — 2 operation(s) for connect object types.
+  humanURL: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/Welcome.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Connect Object Types
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-object-types-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-put-profile-object-type-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-put-profile-object-type-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-profile-object-type-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-profile-object-types-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-profile-object-types-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-profile-object-type-request-schema.json
+- aid: amazon-connect:amazon-connect-onboarding-api
+  name: Amazon Connect Connect Onboarding API
+  description: The Connect Onboarding API from Amazon Connect — 2 operation(s) for connect onboarding.
+  humanURL: https://docs.aws.amazon.com/connect-outbound/latest/APIReference/Welcome.html
+  baseURL: https://connect-campaigns.{region}.amazonaws.com
+  tags:
+  - Connect Onboarding
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-onboarding-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-connect-campaigns-start-instance-onboarding-job-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-start-instance-onboarding-job-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-instance-onboarding-job-status-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-start-instance-onboarding-job-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-instance-onboarding-job-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-instance-onboarding-job-status-request-schema.json
+- aid: amazon-connect:amazon-connect-participant-api
+  name: Amazon Connect Connect Participant API
+  description: The Connect Participant API from Amazon Connect — 10 operation(s) for connect participant.
+  humanURL: https://docs.aws.amazon.com/connect-participant/latest/APIReference/Welcome.html
+  baseURL: https://participant.connect.{region}.amazonaws.com
+  tags:
+  - Connect Participant
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-participant-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-send-message-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-send-event-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-transcript-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-start-attachment-upload-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-attachment-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-participant-connection-request-schema.json
+- aid: amazon-connect:amazon-connect-profiles-api
+  name: Amazon Connect Connect Profiles API
+  description: The Connect Profiles API from Amazon Connect — 11 operation(s) for connect profiles.
+  humanURL: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/Welcome.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Connect Profiles
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-profiles-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-profile-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-profile-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-search-profiles-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-profile-history-records-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-add-profile-key-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-profile-objects-request-schema.json
+- aid: amazon-connect:amazon-connect-recommender-filters-api
+  name: Amazon Connect Connect Recommender Filters API
+  description: The Connect Recommender Filters API from Amazon Connect — 2 operation(s) for connect recommender filters.
+  humanURL: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/Welcome.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Connect Recommender Filters
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-recommender-filters-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-recommender-filter-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-recommender-filter-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-recommender-filters-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-recommender-filters-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-recommender-filter-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-recommender-filter-request-schema.json
+- aid: amazon-connect:amazon-connect-recommender-schemas-api
+  name: Amazon Connect Connect Recommender Schemas API
+  description: The Connect Recommender Schemas API from Amazon Connect — 2 operation(s) for connect recommender schemas.
+  humanURL: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/Welcome.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Connect Recommender Schemas
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-recommender-schemas-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-recommender-schema-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-recommender-schema-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-recommender-schema-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-recommender-schemas-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-recommender-schemas-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-recommender-schema-request-schema.json
+- aid: amazon-connect:amazon-connect-recommenders-api
+  name: Amazon Connect Connect Recommenders API
+  description: The Connect Recommenders API from Amazon Connect — 2 operation(s) for connect recommenders.
+  humanURL: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/Welcome.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Connect Recommenders
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-recommenders-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-recommender-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-recommender-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-recommender-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-recommenders-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-recommender-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-recommenders-response-schema.json
+- aid: amazon-connect:amazon-connect-related-items-api
+  name: Amazon Connect Connect Related Items API
+  description: The Connect Related Items API from Amazon Connect — 2 operation(s) for connect related items.
+  humanURL: https://docs.aws.amazon.com/cases/latest/APIReference/Welcome.html
+  baseURL: https://cases.{region}.amazonaws.com
+  tags:
+  - Connect Related Items
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-related-items-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-related-item-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-related-item-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-related-item-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-related-item-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-related-item-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-related-item-response-schema.json
+- aid: amazon-connect:amazon-connect-segment-definitions-api
+  name: Amazon Connect Connect Segment Definitions API
+  description: The Connect Segment Definitions API from Amazon Connect — 2 operation(s) for connect segment definitions.
+  humanURL: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/Welcome.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Connect Segment Definitions
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-segment-definitions-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-segment-definition-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-segment-definition-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-segment-definition-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-segment-definitions-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-segment-definition-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-segment-definition-request-schema.json
+- aid: amazon-connect:amazon-connect-segment-streams-api
+  name: Amazon Connect Connect Segment Streams API
+  description: The Connect Segment Streams API from Amazon Connect — 1 operation(s) for connect segment streams.
+  humanURL: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/Welcome.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Connect Segment Streams
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-segment-streams-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-stream-for-segments-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-associate-stream-for-segments-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-disassociate-stream-for-segments-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-disassociate-stream-for-segments-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-stream-for-segments-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-associate-stream-for-segments-response-schema.json
+- aid: amazon-connect:amazon-connect-speaker-api
+  name: Amazon Connect Connect Speaker API
+  description: The Connect Speaker API from Amazon Connect — 3 operation(s) for connect speaker.
+  humanURL: https://docs.aws.amazon.com/voiceid/latest/APIReference/Welcome.html
+  baseURL: https://voiceid.{region}.amazonaws.com
+  tags:
+  - Connect Speaker
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-speaker-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-speakers-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-speakers-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-speaker-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-speaker-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-speaker-response-schema.json
+- aid: amazon-connect:amazon-connect-speaker-enrollment-job-api
+  name: Amazon Connect Connect Speaker Enrollment Job API
+  description: The Connect Speaker Enrollment Job API from Amazon Connect — 3 operation(s) for connect speaker enrollment job.
+  humanURL: https://docs.aws.amazon.com/voiceid/latest/APIReference/Welcome.html
+  baseURL: https://voiceid.{region}.amazonaws.com
+  tags:
+  - Connect Speaker Enrollment Job
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-speaker-enrollment-job-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-start-speaker-enrollment-job-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-speaker-enrollment-jobs-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-speaker-enrollment-jobs-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-speaker-enrollment-job-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-speaker-enrollment-job-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-start-speaker-enrollment-job-response-schema.json
+- aid: amazon-connect:amazon-connect-start-api
+  name: Amazon Connect Connect Start API
+  description: The Connect Start API from Amazon Connect — 3 operation(s) for connect start.
+  humanURL: https://docs.aws.amazon.com/connect-outbound/latest/APIReference/Welcome.html
+  baseURL: https://connect-campaigns.{region}.amazonaws.com
+  tags:
+  - Connect Start
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-start-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-start-recommender-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-start-campaign-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-start-recommender-response-schema.json
+- aid: amazon-connect:amazon-connect-stop-api
+  name: Amazon Connect Connect Stop API
+  description: The Connect Stop API from Amazon Connect — 4 operation(s) for connect stop.
+  humanURL: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/Welcome.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Connect Stop
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-stop-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-stop-upload-job-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-stop-recommender-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-stop-campaign-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-stop-recommender-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-stop-upload-job-response-schema.json
+- aid: amazon-connect:amazon-connect-subscriptions-api
+  name: Amazon Connect Connect Subscriptions API
+  description: The Connect Subscriptions API from Amazon Connect — 1 operation(s) for connect subscriptions.
+  humanURL: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/Welcome.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Connect Subscriptions
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-subscriptions-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-segment-subscription-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-put-segment-subscription-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-put-segment-subscription-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-segment-subscription-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-segment-subscription-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-segment-subscription-response-schema.json
+- aid: amazon-connect:amazon-connect-templates-api
+  name: Amazon Connect Connect Templates API
+  description: The Connect Templates API from Amazon Connect — 4 operation(s) for connect templates.
+  humanURL: https://docs.aws.amazon.com/cases/latest/APIReference/Welcome.html
+  baseURL: https://cases.{region}.amazonaws.com
+  tags:
+  - Connect Templates
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-templates-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-profile-object-type-template-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-template-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-template-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-template-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-profile-object-type-templates-response-schema.json
+- aid: amazon-connect:amazon-connect-upload-jobs-api
+  name: Amazon Connect Connect Upload Jobs API
+  description: The Connect Upload Jobs API from Amazon Connect — 2 operation(s) for connect upload jobs.
+  humanURL: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/Welcome.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Connect Upload Jobs
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-upload-jobs-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-upload-job-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-upload-job-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-upload-jobs-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-upload-jobs-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-start-upload-job-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-upload-job-request-schema.json
+- aid: amazon-connect:amazon-connect-watchlist-api
+  name: Amazon Connect Connect Watchlist API
+  description: The Connect Watchlist API from Amazon Connect — 5 operation(s) for connect watchlist.
+  humanURL: https://docs.aws.amazon.com/voiceid/latest/APIReference/Welcome.html
+  baseURL: https://voiceid.{region}.amazonaws.com
+  tags:
+  - Connect Watchlist
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-watchlist-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-watchlists-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-watchlist-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-watchlists-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-update-watchlist-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-describe-watchlist-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-watchlist-request-schema.json
+- aid: amazon-connect:amazon-connect-workflows-api
+  name: Amazon Connect Connect Workflows API
+  description: The Connect Workflows API from Amazon Connect — 3 operation(s) for connect workflows.
+  humanURL: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/Welcome.html
+  baseURL: https://profile.{region}.amazonaws.com
+  tags:
+  - Connect Workflows
+  properties:
+  - type: OpenAPI
+    url: openapi/amazon-connect-workflows-api-openapi.yml
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-workflows-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-get-workflow-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-integration-workflow-request-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-list-workflows-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-create-integration-workflow-response-schema.json
+  - type: JSONSchema
+    url: json-schema/amazon-connect-delete-workflow-request-schema.json
 integrations:
 - name: Sign in
 - name: Agent Mode
@@ -1404,3 +2486,20 @@ integrations:
 - name: Manage Your Account
 x-parent: amazon-web-services
 x-relationship: product
+x-coverage:
+  state: covered
+  reason: identity-verified
+  detail: Amazon Connect publishes Smithy models in github.com/aws/api-models-aws; the repo's OpenAPI files are byte-verified conversions with
+    regional AWS servers[] hosts.
+  evidence:
+  - url: https://api.github.com/repos/aws/api-models-aws/contents/models
+    status: 200
+  - url: https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html
+    status: 200
+  checked: '2026-11-11'
+x-enrichment:
+  date: '2026-11-11'
+  status: nochange
+  artifacts_added: 0
+  pass: modular-v1
+  engine: identity=anthropic,contract=anthropic,surfaces=anthropic,docs=anthropic,regulatory=anthropic
