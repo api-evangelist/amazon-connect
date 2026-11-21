@@ -47,7 +47,7 @@ plans:
   period: per-use
   unit: message sent or received
 x-canonical:
-  generated: '2026-11-13'
+  generated: '2026-11-20'
   vocabulary: engine/economics/plans-canonical.yml
   models:
   - hybrid
